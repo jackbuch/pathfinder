@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         MWI • Labyrinth exit guide
 // @namespace    local.mwi.exitguide
-// @version      1.2.1
+// @version      1.3.0
 // @description  Pathfinder shows room odds on the Labyrinth map using Toolasha's Lab Sim engine and suggests routes and skips.
 // @match        https://www.milkywayidle.com/*
 // @match        https://milkywayidle.com/*
