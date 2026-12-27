@@ -17,7 +17,7 @@ Click **Pathfinder** to open the panel. Click again or press **Esc** while using
 - Each percentage estimates the chance of success on **one attempt**. Green starts at 70%, amber at 30%, and red means below 30%. An ellipsis means the estimate is pending. A dash means it’s unavailable.
 - **Route** marks the suggested next room in gold and a possible route in lavender. Select a preview tile for its loadout and odds. Hidden rooms stay unknown until you reveal them.
 - **Simulation** lets you change combat trials, toggle map labels and recalculate after changing gear. Keep **Toolasha sim** selected for automatic estimates.
-- **Skips** has a **Calculate skips** button for suggested thresholds. You can also open Pathfinder on the game’s **Automation** tab. Pathfinder leaves your game settings alone.
+- **Skips** has a **Calculate skips** button for suggested thresholds. On the game’s **Automation** tab, Pathfinder stays beside the settings as you scroll. Scroll within Pathfinder to see more results. On narrow screens, click Pathfinder again to close the drawer and reach the controls underneath. Pathfinder leaves your game settings alone.
 
 ## How the estimates work
 
