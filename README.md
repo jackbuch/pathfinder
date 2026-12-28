@@ -22,21 +22,37 @@ Click **Pathfinder** to open the panel. Click again or press **Esc** while using
 
 ## Plan upgrades
 
-Open **Planner**. Set **Success per try** to your target, such as 30% or 40%. Choose all 20 rooms, combat, skilling or a single room. A room's level is the highest level found at your target in a search from 20 to 320. Combat results vary with sampling. Increase trials under **Simulation** to check close calls.
+Open **Planner** and set **Success per try** to your minimum chance on one attempt, such as 30% or 40%. Pathfinder searches room levels 20 to 320. Combat results vary with sampling. Increase trials under **Simulation** to check close calls.
+
+For **Gear & books**, choose an objective.
+
+| Objective | How Pathfinder compares upgrades |
+| --- | --- |
+| **Optimal** (default) | Favors the highest average total of Labyrinth Tokens earned from exits through Floor 15. Deeper exits carry more weight. |
+| **Target floor** | Favors the highest chance of clearing the chosen exit from Floor 1. Average exit tokens break ties. |
+| **Spread** | Rewards level gains across many room types, with diminishing weight for each extra level on the same room. |
+| **Focus** | Maximizes total level gains for one room, a gear group, combat or skilling. The run forecast uses your current loadouts for all other rooms. |
 
 - **Gear & books** starts from each room’s Automation assignment or equipped gear. **Now** and **Plan** show the estimated room level and deepest modeled floor containing it. For example, 200 (F10) can appear at the end of the Floor 9 range or the start of Floor 10. Select a row to see one recommended loadout, its ability order and the odds. Changed pieces appear in green.
-- Leave **Budget** blank to compare each room independently, including items with missing prices. Enter a limit in millions for a shared shopping list. A budget of 10000 makes the full 10 billion available. Zero limits the search to what you own. The planner shares matching purchases across rooms and can leave coins unspent. It never buys anything or changes a loadout.
+- Leave **Budget** blank for an unrestricted search, including items with missing prices. Enter a limit in millions for a shared shopping list. A budget of 10000 makes the full 10 billion available. Zero limits the search to what you own. The planner shares matching purchases across rooms and can leave coins unspent. It never buys anything or changes a loadout.
+- Open **Run settings** to change attempts per room and the number and tier of torches, shrouds and beacons. Blank fields use the Route attempt limit and full capacity for the selected supplies. **Auto** uses your game settings. Enter zero to exclude shrouds or beacons.
 - **Lab boosts** ranks the next level of each relevant combat or skilling boost by average success gained per 100 tokens. Pathfinder compares your current boosts with one change at a time, one room level above each cutoff where possible. Expand a boost for per-room odds. An asterisk marks a change within estimated sampling noise. A level with zero gain may still help at a different room level or after another upgrade. XP and supply upgrades are outside this comparison.
 
 **Inputs and assumptions** shows a snapshot of the data Toolasha supplied. This includes equipment, inventory, house rooms, combat shrines, achievements, talismans, crates and Labyrinth upgrades. For saved skilling sets on Toolasha 3.42.6, Pathfinder adds applicable slotted talisman stats for the set's belt. The built-in combat fallback can omit talismans. Rerun after changing gear, prices or settings.
 
 The planner screens eligible equipment from the game catalog at available enhancement levels, including refined (★) purchases. It uses equipment stats and cost to build a shortlist of individual changes and mixed sets across the budget, alongside preset builds. Room simulations decide which changes qualify. The **Inputs and assumptions** section includes test counts.
 
-Combat comparisons automatically test ability choices and order on current and shortlisted gear. For example, ranged tests try Invincible with Provoke early or late, and compare other specials and attacks. New bars use default triggers. The planner screens candidates with short simulations, checks finalists with the configured trial count and rechecks combat gains at a common level. It excludes uncertain gains. This search does not cover every combination, priority order or trigger condition.
+Combat comparisons test ability choices and order on current and shortlisted gear. For example, ranged tests try Invincible with Provoke early or late. Pathfinder also compares selected **Invincible** triggers against default timing with the same gear and ability bar. These include missing HP, enemy buffs and, for Mimic, **My Toughness active AND Target enemy’s Frenzy active**. Available abilities, prices and budget can limit which tests run.
+
+Expand **Invincible trigger tests** to see the bar and screening odds for each tested condition at its highest screened level. Pathfinder rechecks a proposed trigger against the default at the recommended level and checks the overall gain against your current loadout. Only changes that pass both checks appear in the recommendation. The search samples ability bars and triggers and can miss useful combinations.
 
 Prices use Toolasha's cached asks for finished items at the listed enhancement. Missing asks are excluded from a budget unless you enable reference values (≈). Check actual prices and quantities before buying. No credit is given for resale. Book estimates round up from the current ability level and ignore partial XP.
 
-With a budget and **All 20 rooms**, Pathfinder favors combinations that reach more exits across 256 sample runs, then higher room levels and lower cost. Smaller selections prioritize room levels. This is a limited search. The depth estimate assumes evenly distributed room types, fully revealed floors, right/down paths, free treasure rooms, sufficient torches and eventual success for rooms at your target. The Expert shroud allowance defaults to full capacity when selected in Automation and can be edited. Fog, failed attempts, other shroud tiers and actual supplies can change how far you get.
+### Reading the forecast
+
+For Optimal and Target floor, Pathfinder compares shortlisted plans on the same simulated maps. For all four objectives, **Exit odds and supplies** then compares your current and proposed loadouts on 1,024 fresh runs from Floor 1. Each row shows the chance of clearing that exit from the start and average shrouds left on arrival among runs that reached the floor. Small differences can be sampling noise.
+
+The model samples all 20 room types evenly, interpolates odds between tested levels and treats rooms below your minimum as requiring a detour or shroud. It reveals neighbors as it moves, saves beacons for harder floors and can reroute after exhausting retries. Attempts, treasure rooms and exits use torches subject to preservation. A shroud can fail depending on tier and room level. The model assumes shrouds use no entry torch. Only exit tokens count toward the reward estimate. Treasure loot, other drops and run time are excluded. Actual maps, purchases and play choices can change the result.
 
 ## How the estimates work
 
