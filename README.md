@@ -40,9 +40,17 @@ For **Gear & books**, choose an objective.
 
 **Inputs and assumptions** shows a snapshot of the data Toolasha supplied. This includes equipment, inventory, house rooms, combat shrines, achievements, talismans, crates and Labyrinth upgrades. For saved skilling sets on Toolasha 3.42.6, Pathfinder adds applicable slotted talisman stats for the set's belt. The built-in combat fallback can omit talismans. Rerun after changing gear, prices or settings.
 
-The planner screens eligible equipment from the game catalog at available enhancement levels, including refined (★) purchases. Equipment stats and cost help select initial sets. When a preset is missing a listing, Pathfinder also tries nearby available enhancements. Room simulations decide which changes qualify.
+### How Planner spends the budget
 
-After building a shopping list, Pathfinder checks whether another room in the same group can use that gear. For example, a Siren assigned a nature loadout can try the ranged equipment selected for Salamander or Dryad. Matching purchases count once. A second pass tests individual upgrades on proposed sets, some combinations of those upgrades and up to 16 Anchorbound and Maelstrom body and leg pairings, including mixed and refined versions. Availability, skill requirements and budget limit the comparisons.
+Pathfinder compares **one shared inventory** across the selected rooms. A change to the inventory can improve several rooms at once. The shopping list charges for each piece once and excludes unused purchases. Only one enhancement of an item can be purchased, either regular or refined (★). For example, it can compare an Anchorbound Plate Body +8 against its refined +7 version. It will not ask you to buy both. You can still use gear you already own.
+
+New equipment purchases start at **item level 85**. Owned items of any tier can stay in a loadout. The search includes Guzzling Pouch and Philosopher’s Necklace, Ring and Earrings, tested individually and in combinations where their stats apply. Book purchases have no item-tier restriction.
+
+Planner tries ability combinations and order at learned levels. New or low-level abilities also get a second comparison on representative bars with affordable training. Planner weighs smaller and larger level increases on promising bars against equipment upgrades. Book quantities are shared across loadouts using the highest required level. The shopping list shows the target ability level beside each book purchase.
+
+Pathfinder can try Salamander’s or Dryad’s ranged gear on Siren even when Siren starts in a nature loadout. It also tests up to 16 Anchorbound and Maelstrom body and leg pairings, including mixed and refined versions. Availability, skill requirements and budget limit the comparisons.
+
+The progress bar and time remaining are estimates. A run uses up to four Toolasha workers and reuses identical results within that run. Short tests narrow the field. Selected combat upgrades get the full level search with your configured combat trial count, then a separate comparison of at least 300 attempts per side. The final forecast uses fresh maps. **Stop** cancels the active run.
 
 Expand **Gear tests by room** to see which refined purchases reached simulation, how many armor pairings were checked and how shared gear performed in screening. **Inputs and assumptions** includes total test counts. Short screens narrow the field before longer checks. This is a limited search, so a remaining balance does not prove every affordable upgrade was ruled out.
 

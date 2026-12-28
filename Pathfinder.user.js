@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         MWI • Labyrinth exit guide
 // @namespace    local.mwi.exitguide
-// @version      1.6.1
+// @version      1.7.0
 // @description  Pathfinder uses Toolasha's Lab Sim to show room odds, suggest routes and skips, and compare gear and Labyrinth boosts.
 // @match        https://www.milkywayidle.com/*
 // @match        https://milkywayidle.com/*
@@ -20,7 +20,7 @@
   const plans = {"keys":["salamander","dryad","siren","mimic","frost_sniper","pyre_hunter","shadow_archer","cyclops","giant_mantis","giant_scorpion","milking","foraging","woodcutting","cheesesmithing","crafting","tailoring","cooking","brewing","alchemy","enhancing"],"monsters":["salamander","dryad","siren","mimic","frost_sniper","pyre_hunter","shadow_archer","cyclops","giant_mantis","giant_scorpion"],"cuts":[[234,248,250,298,247,247,254,278,309,281,213,212,234,222,254,213,202,204,203,201],[239,259,255,306,260,258,268,284,314,286,214,212,235,222,254,214,204,206,205,202]],"now":[[891818,893636,885455,847273,837273,840000,795455,798182,778182,749091,739091,720000,691818,683636,721818,678182,672727,630909,639091,590000,577667,557000,550000,539333,506333,465333,462000,444000,431667,395333,376333,366667,344000,340333,325667,294667,275333,275000,249333,242667,222667,213667,169667,157667,157333,127000,114333,103667,91000,78000,71000,60333,61333,56667,40667,39000,35667,27667,24000,23667,18667,15333,12667,12000,9000,9091,5455,11818,5455,5455,4545,2727,3636,1818,2727,0,1818,0,0,0,3125,3125,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[996875,1000000,993750,993750,993750,996875,990625,996875,990625,996875,990625,993750,981250,982727,980909,969091,970909,970909,963636,942727,938182,947273,930000,921818,900909,907273,877273,867273,866364,837273,812727,796364,794545,760000,728333,715667,665333,658667,642333,594667,570000,547333,504667,486667,458667,410333,366000,342000,322667,290000,269000,238000,231000,209000,162000,149667,130333,123000,105333,92333,74000,63000,60667,55667,42667,39000,23333,24333,19667,16667,7667,8333,10667,6667,2333,2667,4333,1000,1667,1818,0,909,3636,0,0,909,0,0,0,909,0,909,0,0,0,0,0,0,0,0],[996875,993750,996875,990625,993750,987500,984375,984375,975000,978125,987500,984375,981250,953125,968750,949091,951818,939091,930909,930000,915455,909091,904545,885455,860909,858182,829091,816364,815455,784545,744545,759091,753636,710000,704545,678182,663000,625667,621333,576667,556000,517333,502000,467000,464000,443667,422333,391333,357000,324333,326667,294000,259333,238667,202000,179000,154667,136667,115667,102667,90000,78333,59000,61000,52000,51333,38667,35333,24000,18000,20667,13000,11667,12000,10333,9333,6333,4333,4333,2667,1667,0,0,1818,909,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,996875,1000000,996875,993750,987500,987500,981250,996875,987500,981250,984375,975000,984375,984375,984375,978125,968750,962727,944545,912727,910000,880000,933636,931818,941818,877273,859091,801818,840000,856364,836364,867273,850000,835455,707273,721818,815455,747273,721667,634000,632333,628000,664667,553333,466333,499667,427000,460000,503333,458000,461333,427333,444667,284333],[1000000,1000000,1000000,1000000,996875,996875,990625,1000000,1000000,990625,987500,987500,990000,988182,975455,978182,976364,971818,963636,959091,950909,945455,936364,930000,916364,897273,900000,877273,853636,820909,818182,800909,769091,742333,714667,694000,678000,640667,611000,569667,552333,517000,477333,459000,421667,374667,357667,345667,295333,268000,241000,232000,197333,163000,159000,144333,129333,106333,91333,79333,77000,60333,53000,48667,35000,26000,24667,19000,14000,14667,8667,9000,7333,4667,4333,3667,3667,3000,909,3636,1818,909,0,909,0,0,909,0,0,0,0,0,0,0,0,0,0,0,0,0],[1000000,1000000,1000000,1000000,996875,1000000,1000000,1000000,993750,993750,993750,1000000,990909,983636,986364,983636,973636,972727,970909,963636,941818,943636,938182,916364,889091,897273,860909,857273,842727,826364,804545,798182,779091,723000,721333,673667,639667,620667,589000,550667,531000,507667,471667,446667,395667,365333,332333,306000,272333,261667,222000,196000,168667,154333,135333,115667,105333,74333,73000,62333,52667,44667,32667,34000,22667,17667,17333,11000,7333,6667,5000,5000,4333,5667,1667,2667,1667,1333,1818,1818,909,0,909,909,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,996875,1000000,1000000,1000000,1000000,996875,993750,993750,996875,990625,990625,989091,983636,983636,982727,968182,960000,968182,956364,942727,940909,930000,934545,912727,898182,896364,869091,866364,831818,814545,791818,755455,726333,707000,663000,645000,612333,581667,565333,540000,507667,470333,447667,414333,392000,345000,328000,294000,255000,255000,227000,207667,182667,150000,143667,125667,100333,103667,88000,63667,59000,50000,36000,32333,23667,22333,22000,19333,17333,8000,10667,4000,3000,3667,2667,2000,1333,909,0,0,909,1818,0,0,0,0,0,0,0,0,0,0],[993750,1000000,996875,993750,993750,993750,993750,1000000,990625,993750,993750,987500,996875,996875,996875,981250,984375,987500,984375,984375,971875,978125,959375,971875,962500,987500,971875,962500,946875,971875,953125,937500,928125,943750,943750,943750,934375,925000,928125,925000,875000,890625,862500,875455,858182,853636,840909,840000,823636,810000,798182,788182,779091,764545,722727,726364,703636,692727,710909,693636,644545,607273,584545,617273,571333,546667,521333,503333,505000,480667,458667,457667,415333,405000,375667,370000,365667,330333,296000,294667,260000,244667,246333,218000,214000,201667,191000,175667,155333,149000,139667,130667,122000,110667,105000,98667,86000,71000,67333,68000],[1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,996875,1000000,1000000,1000000,1000000,1000000,1000000,996875,1000000,1000000,1000000,1000000,996875,1000000,1000000,993750,996875,987500,993750,981250,1000000,990625,990625,984375,978125,978125,990625,971875,987500,965625,965625,975000,962500,965625,931250,934375,959375,931250,921875,934375,909375,906250,900000,912500,893750,881250,887500,853636,821818,825455,831818,806364,779091,790000,767273,760000,756364,722727,719091,711818,672727,653636,656364,626364,623636,580909,559091,574545,526667,514333,511667,493000,476333],[993750,996875,1000000,1000000,996875,987500,990625,1000000,993750,993750,993750,993750,993750,993750,987500,975000,971875,971875,987500,959375,978125,978125,953125,956250,962500,925000,962500,931250,950000,912500,925000,943750,921875,906250,912500,893750,890625,903125,881250,862500,846875,834375,815625,775000,796875,787500,822727,769091,756364,771818,751818,754545,744545,730000,719091,698182,680909,681818,645455,638182,629091,635455,611818,608182,560909,530909,543636,501333,505333,503000,464667,469333,440333,426667,410333,406000,379333,364667,352333,343333,324333,318000,308000,279333,268667,255667,242333,220667,235333,205333,194667,189000,185000,173333,151667,145000,146333,134333,107667,119667],[763789,741273,717542,692641,666631,639587,611602,582780,553243,523125,492574,461748,334208,305721,278031,251287,225631,201188,178070,156373,136173,117524,100461,84996,71122,58806,48000,38635,30627,12569,9353,6811,4843,3353,2253,1463,915,547,310,165,82,37,16,16,16,16,16,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[755825,732868,708709,683401,657010,629616,601316,572222,542460,412051,382233,352784,323870,295653,268287,241919,216685,192707,170091,148925,129278,111197,94709,79820,66511,54745,44467,19581,15030,11327,8365,6041,4256,2916,1937,1241,764,449,249,130,62,27,16,16,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[993415,991962,990231,988180,985760,982919,979598,975734,971260,966101,960182,953419,945729,937024,927217,916219,903943,836643,816916,795611,772718,748247,722228,694711,665771,635507,604043,571527,538130,504047,469493,434703,399923,365411,331432,298250,266122,164819,141274,119695,100145,82654,67212,53775,42264,32571,24561,18076,12946,8991,6029,3882,2385,1386,754,378,171,46,46,46,46,46,46,46,46,46,46,46,46,46,46,46,46,46,46,46,14,14,14,14,14,14,14,14,14,14,14,14,14,14,14,14,14,14,14,14,4,4,4,4],[916041,904936,892768,879493,865072,849473,832674,814659,795424,774975,753332,730525,706597,681607,655626,628737,601039,572643,414593,385980,357758,330070,303054,276840,251552,227300,204185,182294,161696,142448,124590,108142,93112,79488,67243,56338,46716,38313,31052,11155,8542,6438,4769,3466,2467,1717,1165,768,491,302,179,101,54,27,12,5,3,3,3,3,3,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[999988,999983,999976,999967,999955,999939,999917,999889,999852,999804,999138,998899,998600,998231,997777,997221,996544,995724,994737,993553,992143,990468,988492,986169,983454,980293,976632,972412,967568,962036,955745,948626,940605,931609,921566,910406,826795,807439,786723,764657,741264,716586,690679,663619,635496,606418,576512,545916,514788,483293,451610,419925,388430,357320,326787,297022,268204,240506,214083,189073,165596,143748,123599,57122,46749,37773,30101,23630,18251,13849,10306,7507,5340,3699,2488,1618,1013,606,345,185,92,42,25,25,25,25,25,25,25,5,5,5,5,5,5,5,5,5,5,5],[782476,761260,738867,596395,568616,540345,511709,482839,453876,424962,396243,367864,339967,312694,286177,260542,235905,212370,190029,168958,149219,130857,113900,53673,44870,37153,30452,24690,19788,15663,12235,9420,7142,5324,3897,2795,1962,1343,895,579,362,217,125,17,8,4,2,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[374857,347678,321058,295120,269981,245747,222516,200375,179398,159646,81396,69953,59663,50478,42345,35204,28989,23631,19055,15189,11958,9290,7115,5365,3978,2896,2067,1442,982,202,125,74,42,23,12,6,3,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[430382,402469,374857,347678,321058,295120,269981,245747,222516,200375,179398,159646,141165,123988,59663,50478,42345,35204,28989,23631,19055,15189,11958,9290,7115,5365,3978,2896,2067,1442,982,651,419,74,42,23,12,6,3,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[397307,369765,342680,316178,290381,265402,241347,218313,196383,175630,156111,79179,67953,57872,48887,40944,33980,27930,22722,18284,14542,11421,8850,6759,5081,3755,2724,1936,1346,912,186,114,67,38,20,10,5,2,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[329891,310972,292522,274575,257163,240312,224047,208389,193354,178957,165206,152109,139669,127886,116757,106275,96433,87218,78618,70617,63197,56339,50022,44224,38923,34095,29715,25758,22200,19016,16180,13669,11457,9521,7838,6385,5142,4087,3201,2465,1861,1374,987,686,457,360,360,360,360,360,360,360,360,360,360,360,360,360,360,360,360,360,360,360,360,360,360,360,360,360,360,360,360,360,360,360,360,360,360,360,360,360,360,360,360,360,360,360,360,360,360,360,360,360,360,360,360,360,360,360]],"max":[[952667,954000,931333,936000,913333,906000,896667,888667,892667,855333,835333,842667,817333,795333,784667,782667,753947,748158,723158,711579,683158,655263,647632,640000,606842,563158,570789,560263,518421,499474,486053,478684,468421,430000,414474,372368,384737,352368,326053,318421,305000,297895,262368,244737,242105,228947,210526,198947,192632,182632,165000,151053,150000,130789,100789,92895,91316,77632,70263,67368,58421,51053,46842,43421,35526,34000,26667,20000,28000,19333,21333,14667,6667,12000,10667,7333,8667,9333,2667,6000,4667,7333,2000,0,2500,2500,2500,2500,0,2500,0,0,0,0,0,0,0,0,0,0],[1000000,1000000,1000000,1000000,1000000,997500,997500,997500,995000,1000000,997500,990000,995000,995000,990000,985000,990000,985000,988000,988000,980667,983333,976000,972667,968667,964000,952000,947333,934000,937333,918667,912000,914667,893333,890000,864000,847105,835526,813947,812895,782632,769211,746053,721316,714737,674474,659737,631842,604474,586316,559737,525000,497895,473421,426053,406579,387105,352632,329211,316316,274474,257368,246579,217368,206579,185526,153158,147632,132895,120263,98421,102368,66053,55263,55789,47632,42368,32632,30789,27105,21842,17368,15526,12368,9474,3333,9333,4667,4000,2000,2000,3333,667,667,2000,667,0,0,667,0],[1000000,997500,1000000,1000000,997500,997500,992500,995000,995000,992500,985000,995000,992500,990000,987500,977500,980000,967500,969333,960000,956000,962667,952000,936667,912000,908000,908667,890667,882667,857333,854667,836667,827333,820667,780000,776667,755789,741842,720789,691053,662105,651053,622632,618421,600000,556053,538684,506316,484737,473421,457105,432105,393684,369737,332895,308158,295789,265000,261842,221053,223158,195526,184737,157632,149211,136579,122105,101053,96316,79737,74737,70000,65263,49474,49474,43158,36842,29211,26053,24211,19737,20789,17632,15263,12895,5333,5333,6667,4667,4667,2000,2000,1333,0,1333,0,0,0,0,0],[1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,997500,1000000,997500,997500,995000,1000000,1000000,995000,1000000,995000,997500,1000000,985000,990000,990000,972500,982500,992500,942500,965000,980000,970000,947500,950000,935000,922500,932500,935000,922500,865000,907500,888667,860667,825263,782368,816579,816316,785526,765789,748684,766842,736842,698158,701579,652105,625526,634474,583158,561579,527368,512105,505263,459737],[1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,997500,997500,997500,995000,997500,990000,994667,998000,996667,994000,990667,988000,986000,985333,972667,970000,966667,968000,965333,944667,950667,936000,906667,908667,892632,879211,862895,827895,810000,798421,773684,759474,720000,709474,668684,633158,607895,576316,560526,523947,491053,463421,438684,392632,373947,322895,298421,285000,250263,219737,204211,184737,157632,150000,119474,111053,87105,76579,71579,58421,45789,41053,36316,28684,25789,20000,17632,12632,10789,7895,6579,6053,4737,3333,667,1333,1333,0,1333,667,2667,667,667,0,0,0],[1000000,1000000,1000000,997500,1000000,1000000,1000000,1000000,1000000,1000000,997500,1000000,992500,1000000,1000000,997500,1000000,995000,992500,989333,991333,990667,988000,989333,975333,983333,972667,958667,958667,936667,947333,941333,938000,923333,926667,902667,888000,870263,855789,837632,814474,800263,786842,756316,737368,706053,672368,668421,641053,596579,547895,534211,502632,461316,425526,392368,376053,336842,303947,291316,276316,232895,212368,187368,156053,139474,126316,115526,102105,85263,75526,62105,47105,44737,42368,30000,27895,19737,19474,11842,13684,8421,8947,7368,7368,5263,6667,3333,1333,2667,2667,2000,0,0,667,667,0,0,667,0],[1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,997500,1000000,1000000,995000,997333,996667,996000,994667,995333,990667,992000,985333,988667,973333,976667,974667,972667,958667,960667,942667,929333,931333,905789,902895,886842,865526,851579,845526,809474,790789,774211,744474,703421,689211,657105,627895,598421,570526,520526,477895,446053,421316,403158,349474,327895,306842,285526,248947,216053,191053,180000,157105,141316,114737,109474,96579,76053,67105,56053,48684,38421,29737,25263,22368,18421,15789,12368,9211,7632,6579,2895,3333,3333,2000,2667,0],[1000000,992500,1000000,1000000,1000000,995000,987500,995000,997500,1000000,1000000,1000000,997500,990000,990000,987500,995000,995000,985000,985000,985000,990000,985000,970000,990000,980000,982500,975000,977500,970000,957500,957500,955000,947500,935000,927500,920000,957500,930000,930000,897500,925000,895000,895000,885000,902500,880000,851333,871333,834000,852000,819333,806667,793333,765333,759333,774000,726000,731333,718000,720000,692000,665333,637333,632667,624211,616316,588684,579211,572895,558421,529211,508684,492105,485263,465789,445526,427632,405526,392632,379211,376842,354474,328947,315789,299737,284211,278947,246053,228684,229474,216579,194737,177895,160000,149737,148421,134737,122105,124474],[1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,997500,1000000,1000000,1000000,1000000,1000000,1000000,997500,1000000,997500,997500,997500,1000000,995000,1000000,992500,992500,995000,990000,995000,995000,982500,987500,987500,985000,987500,982500,980000,965000,972500,977500,952500,947500,962500,955000,962500,917500,922500,912500,905000,907500,915000,855000,867500,883333,882667,853947,836053,833158,828947,811579,798684,782632,767105,746316,724474,731842,707105,707105,662368,660789,649737,629474,606316,599211,573947],[997500,992500,1000000,987500,995000,987500,997500,997500,990000,990000,992500,990000,985000,990000,985000,985000,985000,987500,975000,955000,970000,972500,970000,975000,957500,960000,960000,950000,940000,940000,927500,940000,907500,932500,925000,930000,940000,900000,882500,865000,877500,867500,840000,857500,832500,840000,825000,827333,801333,778667,773333,767333,775333,754667,731333,716667,716667,703333,690667,676000,676667,630000,640667,633333,646000,594474,604211,576579,554211,545263,525000,519474,499737,486316,485526,470789,441316,418158,405526,398421,385000,370000,345000,346316,334737,319737,301316,290526,281579,273421,241053,238947,228947,211579,209474,194737,173421,187105,162368,151053],[799286,778353,756083,732498,707637,681555,654321,626027,596777,566694,535918,504603,374559,344315,314680,285831,257937,231156,205633,181497,158858,137804,118400,100687,84682,70376,57736,46708,37213,15730,11763,8608,6151,4279,2889,1885,1183,710,405,217,108,49,21,21,21,21,21,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[755825,732868,708709,683401,657010,629616,601316,572222,542460,412051,382233,352784,323870,295653,268287,241919,216685,192707,170091,148925,129278,111197,94709,79820,66511,54745,44467,19581,15030,11327,8365,6041,4256,2916,1937,1241,764,449,249,130,62,27,16,16,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[995369,994284,992976,991409,989539,987320,984697,981613,978004,973798,968922,963295,956831,949441,941032,931510,920780,861587,843589,823971,802699,779755,755142,728883,701025,671643,640835,608728,575478,541266,506301,470813,435054,399294,363813,328898,294837,186981,161068,137146,115320,95654,78173,62857,49649,38453,29140,21552,15511,10825,7293,4719,2913,1701,929,468,213,59,59,59,59,59,59,59,59,59,59,59,59,59,59,59,59,59,59,59,18,18,18,18,18,18,18,18,18,18,18,18,18,18,18,18,18,18,18,18,6,6,6,6],[916041,904936,892768,879493,865072,849473,832674,814659,795424,774975,753332,730525,706597,681607,655626,628737,601039,572643,414593,385980,357758,330070,303054,276840,251552,227300,204185,182294,161696,142448,124590,108142,93112,79488,67243,56338,46716,38313,31052,11155,8542,6438,4769,3466,2467,1717,1165,768,491,302,179,101,54,27,12,5,3,3,3,3,3,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[999988,999983,999976,999967,999955,999939,999917,999889,999852,999804,999138,998899,998600,998231,997777,997221,996544,995724,994737,993553,992143,990468,988492,986169,983454,980293,976632,972412,967568,962036,955745,948626,940605,931609,921566,910406,826795,807439,786723,764657,741264,716586,690679,663619,635496,606418,576512,545916,514788,483293,451610,419925,388430,357320,326787,297022,268204,240506,214083,189073,165596,143748,123599,57122,46749,37773,30101,23630,18251,13849,10306,7507,5340,3699,2488,1618,1013,606,345,185,92,42,25,25,25,25,25,25,25,5,5,5,5,5,5,5,5,5,5,5],[818771,799326,778596,645437,618132,590081,561401,532222,502682,472930,443118,413403,383944,354901,326429,298679,271795,245911,221148,197615,175402,154586,135222,66111,55540,46211,38058,31003,24963,19851,15575,12045,9171,6865,5045,3634,2560,1759,1177,763,478,288,166,24,12,5,2,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[422886,394187,365837,337981,310758,284300,258733,234172,210721,188469,99862,86261,73942,62871,53002,44279,36637,30006,24309,19466,15394,12012,9239,6996,5209,3807,2727,1910,1306,279,173,103,59,32,16,8,4,1,1,1,1,1,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[480755,451791,422886,394187,365837,337981,310758,284300,258733,234172,210721,188469,167492,147851,73942,62871,53002,44279,36637,30006,24309,19466,15394,12012,9239,6996,5209,3807,2727,1910,1306,868,560,103,59,32,16,8,4,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[446406,417528,388883,360614,332866,305775,279474,254085,229723,206488,184468,97234,83873,71790,60946,51294,42778,35330,28878,23346,18652,14715,11453,8784,6631,4921,3584,2557,1783,1213,256,157,93,53,28,14,7,3,1,1,1,1,1,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[343217,323724,304689,286148,268137,250688,233827,217578,201961,186992,172685,159046,146083,133795,122182,111239,100958,91328,82336,73967,66203,59025,52411,46340,40788,35730,31140,26994,23266,19928,16956,14324,12005,9976,8212,6690,5387,4281,3353,2581,1949,1438,1033,718,479,377,377,377,377,377,377,377,377,377,377,377,377,377,377,377,377,377,377,377,377,377,377,377,377,377,377,377,377,377,377,377,377,377,377,377,377,377,377,377,377,377,377,377,377,377,377,377,377,377,377,377,377,377,377,377]]};
   const id = 'mwi-local-exit-guide';
   if (document.getElementById(id)) return;
-  const guideVersion = '1.6.1';
+  const guideVersion = '1.7.0';
 
   const gridSelector = '[class*="LabyrinthPanel_roomGrid"]';
   const tabSelector = '[class*="LabyrinthPanel_labyrinthTab"]';
@@ -822,6 +822,18 @@ input {
 #analyze {
   flex: 1;
 }
+#planTiming:not([hidden]) {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 6px 0;
+}
+#planMeter {
+  flex: 1;
+  min-width: 0;
+  height: 10px;
+  accent-color: var(--color-primary, #4357af);
+}
 #planMoney,
 #planEstimateLabel,
 #planProgress:not(:empty),
@@ -1169,12 +1181,14 @@ tbody tr:hover {
         </div>
         <p id="planHint"></p>
         <button type="button" id="planStart">Find upgrades</button>
+        <div id="planTiming" hidden><progress id="planMeter" max="100" value="0"></progress><small id="planEta"></small></div>
         <div id="planProgress" role="status"></div>
         <div id="planResults"></div>
         <details><summary>Inputs and assumptions</summary>
           <div id="planInputs"></div>
           <p>Levels are estimated at your success target. Combat uses samples. Recheck small differences at more trials. A +1 means one more enhancement on a replacement item. Prices cover buying finished items with no resale credit. Check listings and available quantities before buying.</p>
-          <p>Enter millions of coins or leave Budget blank for no spending limit. Matching purchases are shared. The search screens eligible gear, including refined items (★), and tests ability choices, order and selected Invincible triggers. Book costs round up from the current level, ignoring partial XP.</p>
+          <p>Enter millions of coins or leave Budget blank for no spending limit. New gear starts at T85. Owned items of any tier remain available. Each piece can be bought once, regular or refined (★). All rooms share equipment and ability books.</p>
+          <p>Planner compares ability orders, selected Invincible triggers and book upgrades against gear. Book costs round up from the current level, ignoring partial XP. Screening uses short trials. Finalists use your combat trial setting and an independent recheck. Progress and time remaining are estimates.</p>
           <p>F numbers show the deepest modeled floor containing the room level. A level of 200 can appear on Floors 9 and 10, so it shows F10. The search ends at level 320 on Floor 15.</p>
           <p>Run estimates start on Floor 1. They use sampled odds interpolated by level, your minimum odds and retry limit. They model fog, treasure, beacon reveals, shroud failures and torch preservation. A shroud bypasses the challenge without an entry torch. Exit tokens exclude other loot. Focus keeps unselected rooms unchanged.</p>
           <p>Lab boosts compare each next level at one room level above each current cutoff, within levels 20–320. Efficiency is the average gain in percentage points per 100 tokens across the selected rooms. Each boost is tested separately.</p>
@@ -1261,22 +1275,24 @@ tbody tr:hover {
   }
 
   async function estimateCutoff(profile, target, signal, options = {}) {
-    let low = 20,
+    let low = options.low ?? 20,
       high = options.high ?? 300,
       best = null;
     const sources = new Set();
     while (low <= high) {
       signal.throwIfAborted();
       const level = Math.floor((low + high) / 2);
-      const odds = profile.combat
-        ? await combatOdds(
-            profile,
-            level,
-            options.trials ?? profile.sim.trials,
-            signal,
-            options.channel ?? id + '-skips',
-          )
-        : skillOdds(profile, level);
+      const odds = options.test
+        ? await options.test(level)
+        : profile.combat
+          ? await combatOdds(
+              profile,
+              level,
+              options.trials ?? profile.sim.trials,
+              signal,
+              options.channel ?? id + '-skips',
+            )
+          : skillOdds(profile, level);
       options.observe?.(profile, odds, level);
       sources.add(odds.source);
       if (odds.p >= target) {
@@ -1618,6 +1634,7 @@ tbody tr:hover {
     // 384 runs of accumulated rewards against a new candidate's 64.
     const key = [holdout, count, ...curves.map((c) => c.id)].join(',');
     let result = job.runs.get(key);
+    if (result?.count === count) return result;
     if (!result) {
       result = runTotals();
       job.runs.set(key, result);
@@ -1636,6 +1653,120 @@ tbody tr:hover {
     return result;
   }
 
+  // A job owns all its results. No estimate survives a change to character,
+  // loadouts, settings or Toolasha's game data.
+  function plannerRuntime() {
+    return {
+      started: performance.now(),
+      progress: 0,
+      channels: Array.from(
+        { length: Math.max(1, Math.min(4, Math.floor((navigator.hardwareConcurrency || 4) / 2))) },
+        (_, i) => planChannel + '-' + i,
+      ),
+      waiting: [],
+      cache: new Map(),
+      identities: new WeakMap(),
+      hits: 0,
+      simulations: 0,
+      bookTests: 0,
+      universalTests: 0,
+      checkedSets: new Set(),
+    };
+  }
+
+  function plannerProgress(job, value, message) {
+    if (job.controller.signal.aborted || plannerJob !== job) return;
+    job.progress = Math.max(job.progress, Math.min(99, Math.floor(value)));
+    const elapsed = (performance.now() - job.started) / 1000;
+    const remaining = (elapsed * (100 - job.progress)) / Math.max(1, job.progress);
+    const eta =
+      elapsed < 4 || job.progress < 4
+        ? ''
+        : ' · ~' +
+          (remaining > 90
+            ? Math.ceil(remaining / 60) + 'm'
+            : Math.max(5, Math.ceil(remaining / 5) * 5) + 's') +
+          ' left';
+    ui('planTiming').hidden = false;
+    ui('planMeter').value = job.progress;
+    put('planEta', job.progress + '%' + eta);
+    put('planProgress', message);
+  }
+
+  // A channel belongs to one worker until it finishes. Independent batches
+  // share the same pool and cannot cancel the user's Lab Sim or a map refresh.
+  async function runPlannerFight(job, profile, level, trials) {
+    const channel = job.channels.pop() || (await new Promise((resolve) => job.waiting.push(resolve)));
+    try {
+      job.controller.signal.throwIfAborted();
+      return await combatOdds(profile, level, trials, job.controller.signal, channel);
+    } finally {
+      const resume = job.waiting.shift();
+      if (resume) resume(channel);
+      else job.channels.push(channel);
+    }
+  }
+
+  async function plannerBatch(job, entries, run, range) {
+    let next = 0,
+      done = 0;
+    async function worker() {
+      while (next < entries.length) {
+        job.controller.signal.throwIfAborted();
+        const i = next++;
+        await run(entries[i], i);
+        done++;
+        if (range) {
+          const [start, end, title] = range;
+          plannerProgress(
+            job,
+            start + ((end - start) * done) / entries.length,
+            title + ' · ' + done + '/' + entries.length,
+          );
+        }
+      }
+    }
+    await Promise.all(Array.from({ length: Math.min(4, entries.length) }, worker));
+  }
+
+  function simulationIdentity(job, profile) {
+    let key = job.identities.get(profile);
+    if (!key) {
+      key = profile.key + '|' + gearIdentity(profile);
+      job.identities.set(profile, key);
+    }
+    return key;
+  }
+
+  async function planChance(job, profile, level, trials = job.sim.trials, phase = 'estimate') {
+    const signal = job.controller.signal;
+    signal.throwIfAborted();
+    if (!profile.combat) {
+      const odds = skillOdds(profile, level);
+      observeOdds(job, profile, odds);
+      return odds;
+    }
+    // Lab boost previews change buffs while keeping gear and the bar identical.
+    const cacheable = job.gear && phase !== 'verify';
+    const key = cacheable && [simulationIdentity(job, profile), level, trials, phase].join('|');
+    if (cacheable && job.cache.has(key)) {
+      job.hits++;
+      return job.cache.get(key);
+    }
+    job.simulations++;
+    const request = runPlannerFight(job, profile, level, trials);
+    if (cacheable) job.cache.set(key, request);
+    try {
+      const result = await request;
+      signal.throwIfAborted();
+      observeOdds(job, profile, result);
+      return result;
+    } catch (error) {
+      if (cacheable) job.cache.delete(key);
+      throw error;
+    }
+  }
+
   function combinePurchases(previous, items) {
     const cart = new Map(previous);
     for (const item of items) {
@@ -1650,9 +1781,9 @@ tbody tr:hover {
     const items = new Set();
     for (const item of cart.values()) {
       if (!Number.isFinite(item.price) || item.price <= 0) return Infinity;
-      // Two tiers of one piece would charge twice or require re-simming the cheaper set.
-      if (item.hrid && items.has(item.hrid)) return Infinity;
-      items.add(item.hrid);
+      const family = purchaseFamily(item);
+      if (items.has(family)) return Infinity;
+      items.add(family);
       total += item.price * item.quantity;
     }
     return total;
@@ -1691,65 +1822,105 @@ tbody tr:hover {
     return score;
   }
 
+  function purchaseFamily(item) {
+    return (item.hrid || item.id).replace(/_refined$/, '');
+  }
+
+  function inventoryKey(cart) {
+    return [...cart.values()]
+      .map((i) => i.id + '*' + i.quantity)
+      .sort()
+      .join('|');
+  }
+
+  function buyBundle(previous, items) {
+    const families = new Set(items.map(purchaseFamily));
+    if (families.size !== items.length) return null;
+    const retained = [...previous].filter(
+      ([id, item]) => !families.has(purchaseFamily(item)) || items.some((i) => i.id === id),
+    );
+    return combinePurchases(retained, items);
+  }
+
+  function canSupply(cart, items) {
+    return items.every((i) => (cart.get(i.id)?.quantity || 0) >= i.quantity);
+  }
+
+  function inventoryChoices(rows, rule) {
+    return rows.map((row) =>
+      row.options
+        .filter((o) => !o.uncertain && o.level > row.level)
+        .map((choice) => ({
+          choice,
+          score: upgradeScore(row, choice, rule),
+          gain: choice.level - row.level,
+          cost: choice.cost ?? totalPrice(combinePurchases([], choice.items)),
+        }))
+        .filter((o) => o.score >= 0)
+        .sort(rankPlans),
+    );
+  }
+
+  // Value one inventory across every room, even when an earlier room was
+  // unable to afford a set on its own. Discard spending no room uses.
+  function scoreInventory(lists, inventory) {
+    const result = { choices: [], cart: new Map(), cost: 0, score: 0, gain: 0 };
+    for (const options of lists) {
+      const entry = options.find(({ choice }) => canSupply(inventory, choice.items));
+      if (!entry) continue;
+      result.choices.push(entry.choice);
+      result.score += entry.score;
+      result.gain += entry.gain;
+      result.cart = combinePurchases(result.cart, entry.choice.items);
+    }
+    result.cost = totalPrice(result.cart);
+    return result;
+  }
+
   function choosePurchases(rows, budget, rule = { objective: 'focus' }, incumbent) {
     const base = { choices: [], cart: new Map(), cost: 0, gain: 0, score: 0 };
-    let beam = [base];
-    for (const row of rows) {
-      const next = [...beam];
-      for (const choice of row.options) {
-        if (choice.uncertain || choice.level <= row.level) continue;
-        const score = upgradeScore(row, choice, rule);
-        for (const plan of beam) {
-          const cart = combinePurchases(plan.cart, choice.items);
-          const cost = totalPrice(cart);
-          if (budget != null && cost > budget) continue;
-          next.push({
-            choices: [...plan.choices, choice],
-            cart,
-            cost,
-            gain: plan.gain + choice.level - row.level,
-            score: plan.score + score,
-          });
-        }
+    const lists = inventoryChoices(rows, rule);
+    const bundles = new Map();
+    for (const list of lists)
+      for (const { choice } of list) {
+        if (!choice.items.length) continue;
+        const items = [...combinePurchases([], choice.items).values()];
+        const key = inventoryKey(combinePurchases([], items));
+        if (!bundles.has(key)) bundles.set(key, items);
       }
-      next.sort(rankPlans);
-      const kept = new Set(next.slice(0, 12));
-      for (const fraction of [0, 0.25, 0.5, 0.75]) {
-        const limit = budget == null ? 0 : budget * fraction;
-        for (const plan of next.filter((p) => p.cost <= limit).slice(0, 3)) kept.add(plan);
+    const affordable = (plan) => budget == null || plan.cost <= budget;
+    const seen = new Map();
+    const value = (inventory) => {
+      const key = inventoryKey(inventory);
+      if (!seen.has(key)) seen.set(key, scoreInventory(lists, inventory));
+      return seen.get(key);
+    };
+    const free = value(new Map());
+    let beam = [free];
+    if (incumbent) beam.push(value(incumbent.cart));
+    const proposals = [...bundles.values()].sort(
+      (a, b) => totalPrice(combinePurchases([], a)) - totalPrice(combinePurchases([], b)),
+    );
+    for (const items of proposals) {
+      const next = new Map(beam.map((p) => [inventoryKey(p.cart), p]));
+      for (const plan of beam) {
+        const inventory = buyBundle(plan.cart, items);
+        if (!inventory) continue;
+        const candidate = value(inventory);
+        if (affordable(candidate)) next.set(inventoryKey(candidate.cart), candidate);
       }
-      for (const plan of [...next].sort((a, b) => b.gain - a.gain || a.cost - b.cost).slice(0, 3))
+      const sorted = [...next.values()].sort(rankPlans);
+      const kept = new Set([free, ...sorted.slice(0, 10)]);
+      if (budget != null)
+        for (const fraction of [0.2, 0.45, 0.7, 0.9])
+          for (const plan of sorted.filter((p) => p.cost <= budget * fraction).slice(0, 2)) kept.add(plan);
+      for (const plan of sorted.sort((a, b) => b.gain - a.gain || a.cost - b.cost).slice(0, 2))
         kept.add(plan);
       beam = [...kept];
     }
-    if (!beam.includes(base)) beam.push(base);
-    if (incumbent) {
-      // Keep a complete cart while trying alternatives. A kit can look too
-      // expensive early in the search, then cost nothing once another room buys it.
-      let plan = incumbent;
-      const selected = new Set(plan.choices);
-      beam.push(plan);
-      for (const row of rows) {
-        const prior = recommendedOption(row, selected);
-        const others = plan.choices.filter((o) => o !== prior);
-        const fixed = others.reduce((cart, o) => combinePurchases(cart, o.items), new Map());
-        let replacement;
-        for (const choice of row.options) {
-          if (choice.uncertain || choice.level <= (prior?.level ?? row.level)) continue;
-          const cart = combinePurchases(fixed, choice.items);
-          const cost = totalPrice(cart);
-          if (budget != null && cost > budget) continue;
-          const score =
-            plan.score + upgradeScore(row, choice, rule) - (prior ? upgradeScore(row, prior, rule) : 0);
-          if (score < plan.score) continue;
-          const gain = plan.gain + choice.level - (prior?.level ?? row.level);
-          const next = { choices: [...others, choice], cart, cost, score, gain };
-          if (!replacement || rankPlans(next, replacement) < 0) replacement = next;
-        }
-        if (replacement) plan = replacement;
-      }
-      if (plan !== incumbent) beam.push(plan);
-    }
+    if (incumbent && !beam.includes(incumbent)) beam.push(incumbent);
+    if (free.choices.length) beam.push(base);
+    else beam[beam.indexOf(free)] = base;
     return { best: beam.sort(rankPlans)[0], base, beam };
   }
 
@@ -1823,6 +1994,10 @@ tbody tr:hover {
     upgraded[boost.field] = (upgraded[boost.field] || 0) + boost.step;
     const buffs = existing.filter((buff) => buff.uniqueHrid !== uniqueHrid);
     return { ...profile, buffs: { ...profile.buffs, [hrid]: [...buffs, upgraded] } };
+  }
+
+  function canBuyGear(item) {
+    return item.isTradable && item.itemLevel >= 85;
   }
 
   function plannerInventory(sim, references) {
@@ -1959,7 +2134,7 @@ tbody tr:hover {
       current?.hrid === hrid ? current.enhancementLevel : -1,
     );
     if (available < level) {
-      if (!item.isTradable) return false;
+      if (!canBuyGear(item)) return false;
       purchases.push(inventory.quote(item, level));
     }
     if (slot === '/equipment_types/two_hand') {
@@ -2005,7 +2180,7 @@ tbody tr:hover {
   };
 
   function trialBar(inventory, bar, items, useLearned = false) {
-    const { client, learned, counts, quote, eligible } = inventory;
+    const { client, learned, eligible } = inventory;
     const intelligence = inventory.skills.get('/skills/intelligence') || 0;
     const slots = client.abilitySlotsLevelRequirementList
       .slice(1)
@@ -2017,20 +2192,11 @@ tbody tr:hover {
       const book = client.itemDetailMap['/items/' + key];
       if (!book?.abilityBookDetail || !eligible(book.abilityBookDetail)) return null;
       const current = learned.get(hrid) || 0;
-      const level =
-        useLearned && current
-          ? current
-          : Math.max(
-              current,
-              { spike_shell: 60, provoke: 40 }[key] ||
-                (client.abilityDetailMap[hrid].isSpecialAbility ? 30 : 50),
-            );
-      const xp = client.levelExperienceTable[level] - client.levelExperienceTable[current];
-      const count =
-        Math.ceil(xp / book.abilityBookDetail.experienceGain) +
-        Number(!current) -
-        (counts.get(book.hrid) || 0);
-      if (count > 0) items.push(quote(book, 0, count));
+      const level = useLearned
+        ? Math.max(1, current)
+        : Math.max(current, client.abilityDetailMap[hrid].isSpecialAbility ? 30 : 50);
+      const purchase = bookPurchase(inventory, hrid, level);
+      if (purchase) items.push(purchase);
       abilities.push({ hrid, level, triggers: null });
     }
     return abilities;
@@ -2043,7 +2209,12 @@ tbody tr:hover {
     const strong = tier === 'higher';
     const mixed = tier === 'mixed';
     const armor = magic
-      ? ['radiant_hat', 'radiant_robe_top', 'radiant_robe_bottoms', 'radiant_gloves']
+      ? [
+          'magicians_hat',
+          profile.key === 'cyclops' ? 'royal_fire_robe_top' : 'royal_nature_robe_top',
+          profile.key === 'cyclops' ? 'royal_fire_robe_bottoms' : 'royal_nature_robe_bottoms',
+          'pathseeker_boots',
+        ]
       : ranged
         ? ['acrobatic_hood', 'kraken_tunic', 'kraken_chaps', 'pathfinder_boots', 'marksman_bracers']
         : [
@@ -2059,7 +2230,9 @@ tbody tr:hover {
     if (!magic || !styles?.includes('/combat_styles/magic')) {
       const back = magic ? 'enchanted_cloak' : ranged ? 'chimerical_quiver' : 'sinister_cape';
       if (inventory.owned.has('/items/' + back)) changes.push([back, 0]);
-      changes.push([magic ? 'expert_magic_charm' : ranged ? 'expert_ranged_charm' : 'expert_melee_charm', 5]);
+      const charm = magic ? 'expert_magic_charm' : ranged ? 'expert_ranged_charm' : 'expert_melee_charm';
+      if (!profile.equipment['/equipment_types/charm'] && inventory.owned.has('/items/' + charm))
+        changes.push([charm, 0]);
       for (const part of armor) {
         const priority = ranged ? part !== 'marksman_bracers' : part === 'anchorbound_plate_body';
         changes.push([part, strong || (mixed && priority) ? 8 : 7]);
@@ -2087,6 +2260,12 @@ tbody tr:hover {
     // whole set. Use nearby listings or the character's own equipment.
     const pieces = [];
     for (const [key, level] of changes) {
+      const item = inventory.client.itemDetailMap['/items/' + key];
+      if (!item) continue;
+      if (!canBuyGear(item)) {
+        if (inventory.owned.has(item.hrid)) pieces.push([key, inventory.owned.get(item.hrid)]);
+        continue;
+      }
       if (!available) {
         pieces.push([key, level]);
         continue;
@@ -2136,7 +2315,7 @@ tbody tr:hover {
       if (!item) continue;
       const detail = inventory.client.itemDetailMap[item.hrid];
       const current = item.enhancementLevel;
-      if (!detail || current >= 20 || !detail.isTradable) continue;
+      if (!detail || current >= 20 || !canBuyGear(detail)) continue;
       if (profile.combat) {
         if (!Object.keys(detail.equipmentDetail.combatEnhancementBonuses || {}).length) continue;
         if (!detailed && !['main_hand', 'two_hand', 'off_hand', 'body'].includes(keyName(slot))) continue;
@@ -2164,7 +2343,7 @@ tbody tr:hover {
         const key = keyName(item.hrid);
         const owned = inventory.owned.get(item.hrid);
         if (owned != null) add(item.name + ' +' + owned, [[key, owned]]);
-        if (!item.isTradable || key.endsWith('_refined')) continue;
+        if (!canBuyGear(item) || key.endsWith('_refined')) continue;
         const slot = detail.type;
         const best = packs.get(slot);
         if (!best || item.itemLevel > best.itemLevel) packs.set(slot, item);
@@ -2226,7 +2405,7 @@ tbody tr:hover {
       const held = owned.get(item.hrid) ?? -1;
       const levels = [];
       if (held >= 0) levels.push({ level: held, cost: 0 });
-      if (item.isTradable) {
+      if (canBuyGear(item)) {
         for (let level = held + 1; level < client.enhancementLevelTotalBonusMultiplierTable.length; level++) {
           const price = quote(item, level).price;
           if (price && (budget == null || price <= budget)) levels.push({ level, cost: price });
@@ -2484,24 +2663,22 @@ tbody tr:hover {
     if (profile.player.abilities?.[0]?.hrid !== '/abilities/invincible')
       seen.add(JSON.stringify(profile.player.abilities));
     for (const bar of barPatterns(profile, style, inventory)) {
-      for (const useLearned of [true, false]) {
-        const items = [...equipment];
-        const abilities = trialBar(inventory, bar, items, useLearned);
-        if (!abilities) continue;
-        const identity = JSON.stringify(abilities);
-        if (seen.has(identity)) continue;
-        seen.add(identity);
-        const cost = totalPrice(combinePurchases([], items));
-        if (budget != null && cost > budget) continue;
-        const player = { ...profile.player, abilities };
-        candidates.push({
-          profile: { ...profile, player },
-          items,
-          cost,
-          kit: true,
-          name: anchor.name || 'Ability order',
-        });
-      }
+      const items = [...equipment];
+      const abilities = trialBar(inventory, bar, items, true);
+      if (!abilities) continue;
+      const identity = JSON.stringify(abilities);
+      if (seen.has(identity)) continue;
+      seen.add(identity);
+      const cost = totalPrice(combinePurchases([], items));
+      if (budget != null && cost > budget) continue;
+      const player = { ...profile.player, abilities };
+      candidates.push({
+        profile: { ...profile, player },
+        items,
+        cost,
+        kit: true,
+        name: anchor.name || 'Ability order',
+      });
     }
     return candidates;
   }
@@ -2569,13 +2746,16 @@ tbody tr:hover {
     const invincible = candidates.filter(
       (o) => o.profile.player.abilities[0]?.hrid === '/abilities/invincible',
     );
-    const withToughness = invincible.find((o) =>
+    const withToughness = invincible.filter((o) =>
       o.profile.player.abilities.some((a) => a?.hrid === '/abilities/toughness'),
     );
     const bars = new Set(invincible.slice(0, 2));
-    if (row.key === 'mimic' && withToughness) bars.add(withToughness);
+    if (row.key === 'mimic') {
+      if (withToughness.length) bars.add(withToughness[0]);
+      const trained = withToughness.find((o) => o.trained);
+      if (trained) bars.add(trained);
+    }
     if (!bars.size) return;
-    put('planProgress', nice(row.key) + ' · Testing Invincible triggers');
     for (const bar of bars) {
       for (const variant of triggerTests(bar, job.inventory.client)) {
         const odds = await planChance(job, variant.profile, level, trials);
@@ -2598,27 +2778,185 @@ tbody tr:hover {
     candidates.sort((a, b) => b.screen - a.screen || a.cost - b.cost);
   }
 
+  function bookPurchase(inventory, abilityHrid, level) {
+    const item = inventory.client.itemDetailMap['/items/' + keyName(abilityHrid)];
+    const current = inventory.learned.get(abilityHrid) || 0;
+    if (level <= current) return null;
+    const table = inventory.client.levelExperienceTable;
+    const needed =
+      Math.ceil((table[level] - table[current]) / item.abilityBookDetail.experienceGain) + Number(!current);
+    const count = needed - (inventory.counts.get(item.hrid) || 0);
+    return count > 0 ? { ...inventory.quote(item, 0, count), abilityHrid, targetLevel: level } : null;
+  }
+
+  function raiseBar(anchor, inventory, targets) {
+    const profile = anchor.profile;
+    const items = (anchor.items || []).filter(
+      (i) => !inventory.client.itemDetailMap[i.hrid].abilityBookDetail,
+    );
+    const abilities = profile.player.abilities.map((a) => {
+      if (!a) return a;
+      const level = Math.max(a.level, targets.get(a.hrid) || 0);
+      const purchase = bookPurchase(inventory, a.hrid, level);
+      if (purchase) items.push(purchase);
+      return { ...a, level };
+    });
+    const updated = { ...profile, player: { ...profile.player, abilities } };
+    const option = {
+      profile: updated,
+      items,
+      cost: totalPrice(combinePurchases([], items)),
+      kit: anchor.kit,
+      name: anchor.name || 'Ability levels',
+    };
+    if (anchor.control) {
+      option.condition = anchor.condition;
+      option.control = raiseBar(anchor.control, inventory, targets);
+    }
+    return option;
+  }
+
+  // Try a small step, a larger step and a budget-based level for each slot.
+  // Level costs are cumulative from the character's learned level.
+  function bookCandidates(anchor, inventory, budget) {
+    const targets = new Map();
+    const options = new Map();
+    const max = inventory.client.levelExperienceTable.length - 1;
+    const tryLevels = (levels) => {
+      const option = raiseBar(anchor, inventory, levels);
+      if (budget != null && option.cost > budget) return;
+      options.set(gearIdentity(option.profile), option);
+    };
+    for (const a of anchor.profile.player.abilities.filter(Boolean)) {
+      if (a.level >= max) continue;
+      const first = bookPurchase(inventory, a.hrid, a.level + 1);
+      if (budget != null && first && (!first.price || first.price * first.quantity > budget)) continue;
+      const base = a.level < 20 ? 30 : a.level + 5;
+      const high = Math.min(max, Math.max(50, a.level + 15));
+      targets.set(a.hrid, Math.min(max, base));
+      const levels = new Set([Math.min(base, max), high]);
+      if (budget != null) {
+        let low = a.level,
+          top = max;
+        const allowance = Math.max(0, budget - (anchor.cost || 0)) * 0.2;
+        const original = bookPurchase(inventory, a.hrid, a.level);
+        while (low < top) {
+          const mid = Math.ceil((low + top) / 2);
+          const item = bookPurchase(inventory, a.hrid, mid);
+          if (
+            !item ||
+            (item.price && item.price * item.quantity <= allowance + (original?.quantity || 0) * item.price)
+          )
+            low = mid;
+          else top = mid - 1;
+        }
+        if (low > a.level) levels.add(low);
+      }
+      for (const level of levels) tryLevels(new Map([[a.hrid, level]]));
+    }
+    if (targets.size > 1) tryLevels(targets);
+    return [...options.values()];
+  }
+
+  async function compareBooks(job, row, anchor, level, trials) {
+    const upgrades = bookCandidates(anchor, job.inventory, job.budget);
+    await plannerBatch(job, upgrades, async (option) => {
+      option.screen = (await planChance(job, option.profile, level, trials)).p;
+      job.bookTests++;
+    });
+    const winning = upgrades
+      .filter((o) => o.screen > anchor.screen)
+      .sort((a, b) => b.screen - a.screen || a.cost - b.cost);
+    if (!winning.length) return;
+    const value = (o) => (o.screen - anchor.screen) / Math.max(1, o.cost - (anchor.cost || 0));
+    const bestValue = [...winning].sort((a, b) => value(b) - value(a))[0];
+    await plannerBatch(job, [...new Set([winning[0], bestValue])], (o) => evaluateGear(job, row, o));
+  }
+
+  // A newly learned level-one ability is a poor proxy for a trained bar. Give
+  // each distinct group of low-level abilities a priced second comparison.
+  function trainedBars(candidates, inventory, budget) {
+    const seen = new Set();
+    const result = [];
+    for (const option of candidates) {
+      const low = option.profile.player.abilities.filter((a) => a && a.level < 20);
+      if (!low.length) continue;
+      const group = low
+        .map((a) => a.hrid)
+        .sort()
+        .join(',');
+      if (seen.has(group)) continue;
+      for (const target of [50, 30, 10]) {
+        const levels = new Map(
+          low.map((a) => [
+            a.hrid,
+            inventory.client.abilityDetailMap[a.hrid].isSpecialAbility ? Math.min(target, 30) : target,
+          ]),
+        );
+        const upgraded = raiseBar(option, inventory, levels);
+        if (budget != null && upgraded.cost > budget) continue;
+        if (gearIdentity(upgraded.profile) === gearIdentity(option.profile)) continue;
+        seen.add(group);
+        upgraded.trained = true;
+        result.push(upgraded);
+        break;
+      }
+    }
+    return result;
+  }
+
   async function compareAbilities(job, row, anchor) {
-    if (job.screened.has(anchor.profile.equipment)) return;
+    const key = row.key + '|' + gearIdentity({ ...anchor.profile, player: null });
+    if (job.checkedSets.has(key)) {
+      job.screened.add(anchor.profile.equipment);
+      return;
+    }
+    job.checkedSets.add(key);
     job.screened.add(anchor.profile.equipment);
     const candidates = abilityCandidates(anchor, job.inventory, job.budget);
     const level = Math.min(320, anchor.level + 1);
-    const trials = Math.min(job.trials, 120);
-    for (const [i, option] of candidates.entries()) {
-      put('planProgress', nice(row.key) + ' · Ability bars · ' + (i + 1) + '/' + candidates.length);
-      const odds = await planChance(job, option.profile, level, trials);
-      option.screen = odds.p;
+    const trials = Math.min(job.trials, 60);
+    await plannerBatch(job, candidates, async (option) => {
+      option.screen = (await planChance(job, option.profile, level, trials)).p;
       job.barTests++;
-    }
-    candidates.sort((a, b) => b.screen - a.screen || a.cost - b.cost);
-    await screenTriggers(job, row, candidates, level, trials);
-    const finalists = candidates.slice(0, 2);
-    const affordable = candidates.find((o) => o.cost <= (anchor.cost || 0));
-    if (affordable && !finalists.includes(affordable)) finalists.push(affordable);
-    for (const option of new Set([...finalists, ...finalists.map((o) => o.control).filter(Boolean)])) {
-      put('planProgress', nice(row.key) + ' · Checking ability winners');
-      await evaluateGear(job, row, option);
-    }
+    });
+    const rank = (a, b) => b.screen - a.screen || a.cost - b.cost;
+    candidates.sort(rank);
+    const trained = trainedBars(candidates, job.inventory, job.budget);
+    await plannerBatch(job, trained, async (option) => {
+      option.screen = (await planChance(job, option.profile, level, trials)).p;
+      job.bookTests++;
+    });
+    candidates.push(...trained);
+    candidates.sort(rank);
+    const check = Math.min(job.trials, 120);
+    const leaders = new Set(candidates.slice(0, 4));
+    const special = candidates.filter((o) => o.profile.player.abilities[0]?.hrid === '/abilities/invincible');
+    for (const o of special.slice(0, 2)) leaders.add(o);
+    const tough = special.find((o) =>
+      o.profile.player.abilities.some((a) => a?.hrid === '/abilities/toughness'),
+    );
+    if (tough) leaders.add(tough);
+    const trainedTough = special.find(
+      (o) => o.trained && o.profile.player.abilities.some((a) => a?.hrid === '/abilities/toughness'),
+    );
+    if (trainedTough) leaders.add(trainedTough);
+    await plannerBatch(job, [...leaders], async (o) => {
+      o.screen = (await planChance(job, o.profile, level, check)).p;
+    });
+    const shortlist = [...leaders].sort(rank);
+    await screenTriggers(job, row, shortlist, level, check);
+    const finalists = shortlist.slice(0, 2);
+    const affordable = candidates.sort(rank).find((o) => o.cost <= (anchor.cost || 0));
+    if (affordable) finalists.push(affordable);
+    const current = { ...anchor, screen: (await planChance(job, anchor.profile, level, check)).p };
+    const best = [current, ...shortlist].sort(rank)[0];
+    await plannerBatch(
+      job,
+      [...new Set([...finalists, ...finalists.map((o) => o.control).filter(Boolean)])],
+      (o) => evaluateGear(job, row, o),
+    );
+    if (best.profile.player.abilities?.some(Boolean)) await compareBooks(job, row, best, level, check);
   }
 
   function gearIdentity(profile) {
@@ -2676,7 +3014,7 @@ tbody tr:hover {
 
   async function compareShared(job, plan) {
     const selected = new Set(plan.best.choices);
-    let changed = false;
+    const tasks = [];
     for (const row of job.rows) {
       const group = Object.values(roomGroups).find((g) => g.includes(row.key));
       if (!group || row.level >= 320) continue;
@@ -2688,18 +3026,18 @@ tbody tr:hover {
           const id = gearIdentity(option.profile);
           if (row.shared.has(id) || row.original === id) continue;
           row.shared.add(id);
-          put('planProgress', nice(row.key) + ' · Checking ' + option.name);
-          await evaluateGear(job, row, option);
-          recordGearTest(job, row, option);
           const style = weaponStyle(option.profile.equipment, job.inventory.client);
           const key = nice(donor.key) + ' · ' + nice(style);
-          const previous = row.borrowed.get(key) || 0;
-          row.borrowed.set(key, Math.max(previous, option.level || 0));
-          if (option.level > row.level) changed = true;
+          tasks.push({ row, option, key });
         }
       }
     }
-    return changed;
+    await plannerBatch(job, tasks, async ({ row, option, key }) => {
+      await evaluateGear(job, row, option);
+      recordGearTest(job, row, option);
+      row.borrowed.set(key, Math.max(row.borrowed.get(key) || 0, option.level || 0));
+    });
+    return tasks.some(({ row, option }) => option.level > row.level);
   }
 
   // A swap replaces its old purchases, including when it displaces a two-handed
@@ -2764,8 +3102,8 @@ tbody tr:hover {
   // For screening, allow a shared item to move to a higher enhancement.
   // Final carts still require matching simulations for every room using it.
   function upgradePrice(fixed, items) {
-    const replacements = new Set(items.filter((i) => i.level > 0).map((i) => i.hrid));
-    const remaining = [...fixed].filter(([, i]) => !replacements.has(i.hrid));
+    const replacements = new Set(items.filter((i) => !i.abilityHrid).map(purchaseFamily));
+    const remaining = [...fixed].filter(([, i]) => !replacements.has(purchaseFamily(i)));
     return totalPrice(combinePurchases(remaining, items));
   }
 
@@ -2838,81 +3176,267 @@ tbody tr:hover {
   async function improveGear(job, plan) {
     const selected = new Set(plan.best.choices);
     let changed = false;
-    for (const row of job.rows) {
-      const anchor = recommendedOption(row, selected) || row;
-      if (anchor.level >= 320) continue;
-      const fixed = plan.best.choices
-        .filter((o) => o !== anchor)
-        .reduce((cart, o) => combinePurchases(cart, o.items), new Map());
-      const seen = new Set([gearIdentity(anchor.profile), row.original]);
-      const level = Math.max(20, anchor.level + 1);
-      const trials = Math.min(job.trials, 60);
-      const screens = [];
-      const test = async (option) => {
-        if (option.pair) row.pairs.add(option.pair);
-        const id = gearIdentity(option.profile);
-        if (seen.has(id)) return;
-        seen.add(id);
-        option.total = upgradePrice(fixed, option.items);
-        const odds = await planChance(job, option.profile, level, trials);
-        option.screen = odds.p;
-        screens.push(option);
-        recordGearTest(job, row, option);
-        row.swaps++;
-      };
-      const upgrades = slotUpgrades(anchor, job.inventory, fixed, job.budget);
-      if (row.profile.combat) {
-        const isMelee = (o) =>
-          ['stab', 'slash', 'smash'].includes(weaponStyle(o.profile.equipment, job.inventory.client));
-        const melee = isMelee(anchor)
-          ? anchor
-          : row.options.find((o) => !o.uncertain && isMelee(o)) || row.melee;
-        if (melee && (roomGroups.melee.includes(row.key) || row.key === 'mimic' || isMelee(anchor)))
-          upgrades.push(...armorPairs(melee, job.inventory, job.budget ?? Infinity));
-      }
-      for (const [i, option] of upgrades.entries()) {
-        put('planProgress', nice(row.key) + ' · Checking swaps · ' + (i + 1) + '/' + upgrades.length);
-        await test(option);
-      }
-      const byOdds = (a, b) => b.screen - a.screen || a.total - b.total || a.cost - b.cost;
-      screens.sort(byOdds);
-      const affordable = screens.filter((o) => job.budget == null || o.total <= job.budget);
-      const baseline = anchor.level < 20 ? 0 : anchor.chance;
-      const useful = affordable.filter((o) => o.slot && o.screen >= Math.min(job.target, baseline));
-      for (const bundle of combineUpgrades(anchor, job.inventory, useful, fixed, job.budget))
-        await test(bundle);
-      screens.sort(byOdds);
-      const finalists = new Set([...screens.slice(0, 3), ...affordable.slice(0, 2)]);
-      const pair = screens.find((o) => o.pair);
-      if (pair) finalists.add(pair);
-      const bestBundle = screens.find((o) => o.changes.length > 1 && !o.pair);
-      if (bestBundle) finalists.add(bestBundle);
-      for (const option of finalists) {
-        if (!option.screen || option.screen + 0.15 < job.target) continue;
-        put('planProgress', nice(row.key) + ' · Checking upgrade finalists');
-        await evaluateGear(job, row, option);
-        if (option.level > row.level) changed = true;
-      }
-    }
+    await plannerBatch(
+      job,
+      job.rows,
+      async (row) => {
+        const anchor = recommendedOption(row, selected) || row;
+        if (anchor.level >= 320) return;
+        const fixed = plan.best.choices
+          .filter((o) => o !== anchor)
+          .reduce((cart, o) => combinePurchases(cart, o.items), new Map());
+        const seen = new Set([gearIdentity(anchor.profile), row.original]);
+        const level = Math.max(20, anchor.level + 1);
+        const trials = Math.min(job.trials, 48);
+        const screens = [];
+        const test = async (option) => {
+          if (option.pair) row.pairs.add(option.pair);
+          const id = gearIdentity(option.profile);
+          if (seen.has(id)) return;
+          seen.add(id);
+          option.total = upgradePrice(fixed, option.items);
+          const odds = await planChance(job, option.profile, level, trials);
+          option.screen = odds.p;
+          screens.push(option);
+          recordGearTest(job, row, option);
+          row.swaps++;
+        };
+        const upgrades = slotUpgrades(anchor, job.inventory, fixed, job.budget);
+        if (row.profile.combat) {
+          const isMelee = (o) =>
+            ['stab', 'slash', 'smash'].includes(weaponStyle(o.profile.equipment, job.inventory.client));
+          const melee = isMelee(anchor)
+            ? anchor
+            : row.options.find((o) => !o.uncertain && isMelee(o)) || row.melee;
+          if (melee && (roomGroups.melee.includes(row.key) || row.key === 'mimic' || isMelee(anchor)))
+            upgrades.push(...armorPairs(melee, job.inventory, job.budget ?? Infinity));
+        }
+        await plannerBatch(job, upgrades, test);
+        const byOdds = (a, b) => b.screen - a.screen || a.total - b.total || a.cost - b.cost;
+        screens.sort(byOdds);
+        const affordable = screens.filter((o) => job.budget == null || o.total <= job.budget);
+        const baseline = anchor.level < 20 ? 0 : anchor.chance;
+        const useful = affordable.filter((o) => o.slot && o.screen >= Math.min(job.target, baseline));
+        await plannerBatch(job, combineUpgrades(anchor, job.inventory, useful, fixed, job.budget), test);
+        screens.sort(byOdds);
+        const finalists = new Set([...screens.slice(0, 3), ...affordable.slice(0, 2)]);
+        const pair = screens.find((o) => o.pair);
+        if (pair) finalists.add(pair);
+        const bestBundle = screens.find((o) => o.changes.length > 1 && !o.pair);
+        if (bestBundle) finalists.add(bestBundle);
+        for (const option of finalists) {
+          if (!option.screen || option.screen + 0.15 < job.target) continue;
+          put('planProgress', nice(row.key) + ' · Checking upgrade finalists');
+          await evaluateGear(job, row, option);
+          if (option.level > row.level) changed = true;
+        }
+      },
+      [72, 86, 'Checking swaps'],
+    );
     return changed;
   }
 
   async function expandPlan(job, plan) {
     job.incumbent = plan.best;
-    if (await compareShared(job, plan)) {
+    plannerProgress(job, 64, 'Shared loadouts');
+    const initialShared = await compareShared(job, plan);
+    const initialProjected = await compareInventory(job, plan.best);
+    if (initialShared || initialProjected) {
       plan = await verifyRecommendations(job);
       job.incumbent = plan.best;
     }
+    plannerProgress(job, 72, 'Equipment and armor swaps');
     if (await improveGear(job, plan)) {
       plan = await verifyRecommendations(job);
       job.incumbent = plan.best;
     }
-    // The last pass may have bought a different shared set.
-    while (await compareShared(job, plan)) {
+    plannerProgress(job, 89, 'Verifying shared upgrades');
+    while (true) {
+      const shared = await compareShared(job, plan);
+      const projected = await compareInventory(job, plan.best);
+      if (!shared && !projected) return plan;
       plan = await verifyRecommendations(job);
       job.incumbent = plan.best;
     }
-    return plan;
+  }
+
+  const commonGear = [
+    'guzzling_pouch',
+    'philosophers_necklace',
+    'philosophers_earrings',
+    'philosophers_ring',
+  ];
+
+  function commonSets(inventory, budget) {
+    const groups = inventory.catalog.filter((e) => commonGear.includes(e.key));
+    const sets = [];
+    for (const fraction of [0.04, 0.15]) {
+      const bundle = [];
+      for (const entry of groups) {
+        const levels = entry.levels;
+        const limit = budget == null ? Infinity : budget * fraction;
+        const closest =
+          levels.filter((l) => l.cost <= limit).at(-1) || [...levels].sort((a, b) => a.cost - b.cost)[0];
+        const part = [entry.key, closest.level];
+        sets.push([part]);
+        bundle.push(part);
+      }
+      if (bundle.length > 1) sets.push(bundle);
+    }
+    return sets;
+  }
+
+  function relevantAccessory(row, key, client) {
+    if (row.profile.combat) return true;
+    const stats = client.itemDetailMap['/items/' + key].equipmentDetail.noncombatStats;
+    return stats && gearScore(stats, null, row.key) > 0;
+  }
+
+  async function seedSharedItems(job) {
+    const sets = commonSets(job.inventory, job.budget);
+    const tasks = [];
+    for (const row of job.rows) {
+      const seen = new Set([row.original]);
+      for (const set of sets) {
+        const changes = set.filter(([key]) => relevantAccessory(row, key, job.inventory.client));
+        if (!changes.length) continue;
+        const option = replaceGear(row, job.inventory, changes);
+        if (!option || (job.budget != null && option.cost > job.budget)) continue;
+        const id = gearIdentity(option.profile);
+        if (seen.has(id)) continue;
+        seen.add(id);
+        option.name = 'Shared accessories';
+        tasks.push({ row, option });
+      }
+    }
+    await plannerBatch(
+      job,
+      tasks,
+      async ({ row, option }) => {
+        await evaluateGear(job, row, option);
+        job.universalTests++;
+        recordGearTest(job, row, option);
+      },
+      [49, 57, 'Pouch and jewelry'],
+    );
+  }
+
+  function inventoryTargets(plan) {
+    const books = new Map();
+    for (const choice of plan.choices) {
+      for (const a of choice.profile.player?.abilities || []) {
+        if (a) books.set(a.hrid, Math.max(books.get(a.hrid) || 0, a.level));
+      }
+    }
+    return books;
+  }
+
+  function projectedInventory(job, row, anchor, plan, books) {
+    const swaps = [],
+      shared = [];
+    const { client } = job.inventory;
+    for (const item of plan.cart.values()) {
+      const slot = client.itemDetailMap[item.hrid].equipmentDetail?.type;
+      if (!slot) continue;
+      const current = anchor.profile.equipment[slot];
+      if (current?.hrid === item.hrid && current.enhancementLevel >= item.level) continue;
+      const key = keyName(item.hrid);
+      if (current && purchaseFamily(current) === purchaseFamily(item)) swaps.push([key, item.level]);
+      else if (commonGear.includes(key) && relevantAccessory(row, key, client))
+        shared.push([key, item.level]);
+    }
+    const combinations = [];
+    if (swaps.length) combinations.push(swaps);
+    if (shared.length) combinations.push([...swaps, ...shared]);
+    if (row.profile.combat && anchor.profile.player.abilities?.some((a) => a && books.get(a.hrid) > a.level))
+      combinations.push([]);
+    const options = [];
+    for (const changes of combinations) {
+      let option = replaceGear(anchor, job.inventory, changes);
+      if (!option) continue;
+      if (row.profile.combat) option = raiseBar(option, job.inventory, books);
+      if (!canSupply(plan.cart, option.items)) continue;
+      option.name = 'Shared inventory';
+      options.push(option);
+    }
+    return options;
+  }
+
+  // Re-test substitutions before they can count toward a plan. Revisit only
+  // rooms whose equipment or ability levels would actually change.
+  async function compareInventory(job, plan) {
+    const selected = new Set(plan.choices);
+    const books = inventoryTargets(plan);
+    const tasks = [];
+    for (const row of job.rows) {
+      if (row.level >= 320) continue;
+      const winner = recommendedOption(row, selected) || row;
+      const anchors = new Set([winner, row]);
+      const families = new Set([...plan.cart.values()].map(purchaseFamily));
+      for (const o of row.options) {
+        if (o.uncertain || o.level <= winner.level) continue;
+        if (o.items.some((i) => families.has(purchaseFamily(i)) && !plan.cart.has(i.id))) anchors.add(o);
+        if (anchors.size >= 4) break;
+      }
+      for (const anchor of anchors)
+        for (const option of projectedInventory(job, row, anchor, plan, books)) {
+          const id = gearIdentity(option.profile);
+          if (
+            row.original === id ||
+            row.projected.has(id) ||
+            row.options.some((o) => gearIdentity(o.profile) === id)
+          )
+            continue;
+          row.projected.add(id);
+          tasks.push({ row, option });
+        }
+    }
+    await plannerBatch(job, tasks, async ({ row, option }) => {
+      await evaluateGear(job, row, option);
+      recordGearTest(job, row, option);
+    });
+    return tasks.some(({ row, option }) => option.level > row.level);
+  }
+
+  // Books permanently raise an ability across loadouts. Lower-level screens
+  // can help find a plan, but they cannot be its final forecast.
+  async function reconcileBooks(job, plan) {
+    const selected = new Set(plan.choices);
+    const targets = inventoryTargets(plan);
+    let rejected = false;
+    await plannerBatch(job, job.rows, async (row) => {
+      if (!row.profile.combat) return;
+      const winner = recommendedOption(row, selected);
+      if (!winner || !winner.profile.player.abilities?.some((a) => a && targets.get(a.hrid) > a.level))
+        return;
+      const exact = raiseBar(winner, job.inventory, targets);
+      const cutoff = await planCutoff(job, exact.profile, job.trials);
+      Object.assign(exact, { level: cutoff.level, curve: cutoff.curve, chance: cutoff.p });
+      if (exact.level > row.level) await recheckCombatGain(job, row, exact);
+      if (!exact.check || exact.uncertain || !canSupply(plan.cart, exact.items)) {
+        winner.uncertain = true;
+        rejected = true;
+        return;
+      }
+      row.options.push(exact);
+      plan.choices[plan.choices.indexOf(winner)] = exact;
+    });
+    return !rejected;
+  }
+
+  function verifyCart(job, plan) {
+    const cart = plan.cart;
+    const families = new Set();
+    for (const item of cart.values()) {
+      const family = purchaseFamily(item);
+      if (families.has(family)) throw new Error('Conflicting equipment purchases. Run again.');
+      families.add(family);
+    }
+    if (job.budget != null && !(totalPrice(cart) <= job.budget)) throw new Error('Plan exceeded the budget.');
+    for (const choice of plan.choices) {
+      if (choice.provisional || choice.uncertain) throw new Error('Incomplete loadout verification.');
+      if (!canSupply(cart, choice.items)) throw new Error('Incomplete purchase list.');
+    }
   }
 
   let plannerJob = null;
@@ -2993,6 +3517,7 @@ tbody tr:hover {
   function clearPlanner(message = '') {
     plannerJob?.controller.abort();
     plannerJob = null;
+    ui('planTiming').hidden = true;
     resultBox.replaceChildren();
     put('planProgress', message);
     put('planInputs', 'Run a comparison to see the character data used.');
@@ -3085,6 +3610,15 @@ tbody tr:hover {
     if (job.gear)
       lines.push(
         counted(job.gearTests, 'gear test') + ' · ' + counted(job.barTests, 'ability bar test'),
+        counted(job.bookTests, 'book upgrade test') +
+          ' · ' +
+          counted(job.universalTests, 'shared accessory test'),
+        counted(job.simulations, 'combat simulation') +
+          ' · ' +
+          counted(job.hits, 'cache hit') +
+          ' · ' +
+          Math.round((performance.now() - job.started) / 1000) +
+          's',
         counted(job.refinedTests, 'test') +
           ' with a refined purchase · ' +
           counted(job.triggerChecks.length, 'trigger test'),
@@ -3122,19 +3656,17 @@ tbody tr:hover {
       job.unconfirmed = true;
   }
 
-  async function planCutoff(job, profile, trials) {
+  async function planCutoff(job, profile, trials, low = 20) {
     const samples = new Map();
     const result = await estimateCutoff(profile, job.target, job.controller.signal, {
       high: 320,
+      low,
       trials,
-      channel: planChannel,
-      observe: (p, odds, level) => {
-        observeOdds(job, p, odds);
-        samples.set(level, odds.p);
-      },
+      test: (level) => planChance(job, profile, level, trials),
+      observe: (p, odds, level) => samples.set(level, odds.p),
     });
     const best = result.best ?? { level: 19 };
-    if (job.gear) {
+    if (job.gear && (result.best || low === 20)) {
       const probes = profile.combat
         ? [20, best.level - 60, best.level - 20]
         : Array.from({ length: Math.floor(best.level / 10) }, (_, i) => 20 + i * 10);
@@ -3148,23 +3680,18 @@ tbody tr:hover {
     }
     return best;
   }
-  async function planChance(job, profile, level, trials = job.sim.trials) {
-    const signal = job.controller.signal;
-    signal.throwIfAborted();
-    const result = profile.combat
-      ? await combatOdds(profile, level, trials, signal, planChannel)
-      : skillOdds(profile, level);
-    observeOdds(job, profile, result);
-    return result;
-  }
   async function baseline(job) {
-    for (const [i, row] of job.field.entries()) {
-      put('planProgress', 'Current · ' + nice(row.key) + ' · ' + (i + 1) + '/' + job.field.length);
-      const cutoff = await planCutoff(job, row.profile, job.trials);
-      row.level = cutoff.level;
-      row.chance = cutoff.p;
-      row.curve = cutoff.curve;
-    }
+    await plannerBatch(
+      job,
+      job.field,
+      async (row) => {
+        const cutoff = await planCutoff(job, row.profile, job.trials);
+        row.level = cutoff.level;
+        row.chance = cutoff.p;
+        row.curve = cutoff.curve;
+      },
+      [1, 12, 'Current loadouts'],
+    );
   }
   function variance(odds) {
     return odds.n ? (odds.p * (1 - odds.p)) / odds.n : 0;
@@ -3183,17 +3710,22 @@ tbody tr:hover {
       return;
     }
     await baseline(job);
-    for (const row of job.rows) {
-      const matching = active.filter((b) => b.combat === row.profile.combat);
-      if (!matching.length) continue;
-      const level = Math.min(320, row.level + 1);
-      const before = await planChance(job, row.profile, level);
-      for (const boost of matching) {
-        put('planProgress', boost.name + ' · ' + nice(row.key) + ' ' + level);
-        const after = await planChance(job, previewBoost(row.profile, boost), level);
-        boost.results.push({ row, level, before, after });
-      }
-    }
+    await plannerBatch(
+      job,
+      job.rows,
+      async (row) => {
+        const matching = active.filter((b) => b.combat === row.profile.combat);
+        if (!matching.length) return;
+        const level = Math.min(320, row.level + 1);
+        const before = await planChance(job, row.profile, level);
+        for (const boost of matching) {
+          put('planProgress', boost.name + ' · ' + nice(row.key) + ' ' + level);
+          const after = await planChance(job, previewBoost(row.profile, boost), level);
+          boost.results.push({ row, level, before, after });
+        }
+      },
+      [12, 98, 'Comparing Lab boosts'],
+    );
     for (const boost of active) {
       boost.gain =
         (100 * boost.results.reduce((sum, r) => sum + r.after.p - r.before.p, 0)) / job.rows.length;
@@ -3268,7 +3800,7 @@ tbody tr:hover {
       parent,
       ['Buy', 'Qty', 'Coins'],
       rows.map((item) => [
-        item.name + (item.estimate ? ' ≈' : ''),
+        item.name + (item.targetLevel ? ' → Lv. ' + item.targetLevel : '') + (item.estimate ? ' ≈' : ''),
         item.quantity,
         money(item.price ? item.price * item.quantity : Infinity),
       ]),
@@ -3452,7 +3984,8 @@ tbody tr:hover {
     const examples = new Map();
     for (const t of sorted) {
       const key = t.key + t.condition;
-      if (!examples.has(key) || t.level > examples.get(key).level) examples.set(key, t);
+      const old = examples.get(key);
+      if (!old || t.level > old.level || (t.level === old.level && t.after > old.after)) examples.set(key, t);
     }
     for (const t of examples.values()) {
       const entry = planDetails(details, nice(t.key) + ' ' + t.level + ' · ' + t.condition);
@@ -3510,7 +4043,11 @@ tbody tr:hover {
             .sort()
             .join(', '),
         );
-      planElement(detail, 'small', row.swaps + ' extra gear tests · ' + row.shared.size + ' shared builds');
+      planElement(
+        detail,
+        'small',
+        row.swaps + ' extra gear tests · ' + (row.shared.size + row.projected.size) + ' shared builds',
+      );
       if (row.pairs.size)
         planElement(
           detail,
@@ -3540,13 +4077,17 @@ tbody tr:hover {
   async function recheckCombatGain(job, row, option) {
     const trials = Math.max(300, job.trials);
     const level = Math.ceil((row.level + option.level) / 2);
-    const before = await planChance(job, row.profile, level, trials);
-    const after = await planChance(job, option.profile, level, trials);
+    const [before, after] = await Promise.all(
+      [row.profile, option.profile].map((profile) => planChance(job, profile, level, trials, 'verify')),
+    );
     option.check = { level, before, after };
     if (option.control) {
       const testLevel = option.level;
-      const standard = await planChance(job, option.control.profile, testLevel, trials);
-      const custom = await planChance(job, option.profile, testLevel, trials);
+      const [standard, custom] = await Promise.all(
+        [option.control.profile, option.profile].map((profile) =>
+          planChance(job, profile, testLevel, trials, 'verify'),
+        ),
+      );
       option.triggerResult = { level: testLevel, before: standard, after: custom };
       if (
         custom.p < job.target ||
@@ -3562,19 +4103,51 @@ tbody tr:hover {
       after.p - before.p <= 1.96 * Math.sqrt(variance(before) + variance(after));
   }
 
+  // Bracket the cutoff for ranking only. A selected combat loadout must go
+  // through the full 20–320 search before its odds are shown or used in forecasts.
+  async function screenCombat(job, row, profile) {
+    const target = job.target;
+    const trials = Math.min(job.trials, 48);
+    const entry = row.level + 1;
+    let odds = await planChance(job, profile, entry, trials);
+    if (odds.p < target) {
+      if (odds.p + 2.58 * Math.sqrt(variance(odds)) + 4 / odds.n < target) return null;
+      odds = await planChance(job, profile, entry, Math.min(job.trials, 100));
+      if (odds.p < target) return null;
+    }
+    const points = new Map([[entry, odds.p]]);
+    if (entry > 20) points.set(20, Math.max(odds.p, row.curve[20]));
+    let low = entry,
+      high = 320;
+    for (let i = 0; i < 4 && low < high; i++) {
+      const next =
+        i === 0
+          ? Math.min(high, low + (odds.p > 0.85 ? 50 : odds.p > 0.55 ? 24 : 8))
+          : high === 320
+            ? Math.min(320, low + Math.max(16, low - entry))
+            : Math.ceil((low + high) / 2);
+      const test = await planChance(job, profile, next, trials);
+      points.set(next, test.p);
+      if (test.p >= target) low = next;
+      else high = next - 1;
+      if (high - low <= 3) break;
+    }
+    const curve = chanceCurve(low, points, target);
+    curve.id = ++job.curveId;
+    return { level: low, p: points.get(low), curve };
+  }
+
   async function evaluateGear(job, row, option) {
     if (row.level === 320) return;
-    const trials = Math.min(job.trials, 100);
-    if (row.profile.combat) {
-      const odds = await planChance(job, option.profile, row.level + 1, trials);
-      // Ignore clear misses in the first pass, keeping noisy near-target results.
-      const upper = odds.p + 2 * Math.sqrt(variance(odds)) + 3 / odds.n;
-      if (upper < job.target) return;
-    }
-    const cutoff = await planCutoff(job, option.profile, trials);
+    const combat = row.profile.combat;
+    const cutoff = combat
+      ? await screenCombat(job, row, option.profile)
+      : await planCutoff(job, option.profile, job.trials, row.level + 1);
+    if (!cutoff) return;
     option.level = cutoff.level;
     option.chance = cutoff.p;
     option.curve = cutoff.curve;
+    option.provisional = combat;
     if (option.level > row.level) row.options.push(option);
   }
 
@@ -3587,27 +4160,28 @@ tbody tr:hover {
       await rankCarts(job, plan);
       const chosen = new Set(plan.best.choices);
       let changed = false;
-      for (const row of job.rows) {
-        if (!row.profile.combat) continue;
+      await plannerBatch(job, job.rows, async (row) => {
+        if (!row.profile.combat) return;
         const winner = recommendedOption(row, chosen);
-        if (!winner || winner.check) continue;
+        if (!winner || winner.check) return;
         if (!job.screened.has(winner.profile.equipment)) {
           await compareAbilities(job, row, winner);
           changed = true;
-          continue;
+          return;
         }
         put('planProgress', 'Verifying · ' + nice(row.key));
-        if (job.trials > 100) {
+        if (winner.provisional || job.trials > 100) {
           const result = await planCutoff(job, winner.profile, job.trials);
           changed = true;
+          winner.provisional = false;
           winner.level = result.level;
           winner.chance = result.p;
           winner.curve = result.curve;
-          if (winner.level <= row.level) continue;
+          if (winner.level <= row.level) return;
         }
         await recheckCombatGain(job, row, winner);
         if (winner.uncertain) changed = true;
-      }
+      });
       if (!changed) return plan;
     }
   }
@@ -3620,6 +4194,7 @@ tbody tr:hover {
       row.original = gearIdentity(row.profile);
       row.refines = new Set();
       row.shared = new Set();
+      row.projected = new Set();
       row.borrowed = new Map();
       row.pairs = new Set();
       row.swaps = 0;
@@ -3641,17 +4216,32 @@ tbody tr:hover {
       }
     }
     await baseline(job);
-    for (const [i, { row, option }] of tasks.entries()) {
-      put('planProgress', nice(row.key) + ' · ' + option.name + ' · ' + (i + 1) + '/' + tasks.length);
-      await evaluateGear(job, row, option);
-      recordGearTest(job, row, option);
-      if (i % 10 === 0) await new Promise((resolve) => setTimeout(resolve, 0));
+    await plannerBatch(
+      job,
+      job.rows.filter((r) => r.profile.combat),
+      (row) => compareAbilities(job, row, row),
+      [12, 25, 'Ability combinations'],
+    );
+    await plannerBatch(
+      job,
+      tasks,
+      async ({ row, option }) => {
+        await evaluateGear(job, row, option);
+        recordGearTest(job, row, option);
+      },
+      [25, 49, 'Equipment'],
+    );
+    plannerProgress(job, 49, 'Sharing equipment and books');
+    await seedSharedItems(job);
+    plannerProgress(job, 57, 'Ranking inventories');
+    let plan = await expandPlan(job, await verifyRecommendations(job));
+    plannerProgress(job, 93, 'Checking shared ability levels');
+    while (!(await reconcileBooks(job, plan.best))) {
+      job.incumbent = null;
+      plan = await verifyRecommendations(job);
     }
-    for (const row of job.rows) {
-      if (row.profile.combat) await compareAbilities(job, row, row);
-    }
-    const plan = await expandPlan(job, await verifyRecommendations(job));
-    put('planProgress', 'Checking the plan on fresh maps…');
+    verifyCart(job, plan.best);
+    plannerProgress(job, 96, 'Checking the plan on fresh maps');
     plan.before = await simulateRuns(job, [], 1024, true);
     plan.after = await simulateRuns(job, plan.best.choices, 1024, true);
     job.controller.signal.throwIfAborted();
@@ -3684,6 +4274,7 @@ tbody tr:hover {
       running: true,
       trials: sim.trials,
       rule: runSettings(sim),
+      ...plannerRuntime(),
       runs: new Map(),
       curveId: 0,
       triggerChecks: [],
@@ -3715,6 +4306,9 @@ tbody tr:hover {
         return clearPlanner('Loadout or bonuses changed. Run again.');
       inputSummary(job);
       job.running = false;
+      job.cache.clear();
+      job.runs.clear();
+      ui('planTiming').hidden = true;
       put('planStart', 'Run again');
       put(
         'planProgress',
@@ -3724,9 +4318,10 @@ tbody tr:hover {
             ? job.trials + (job.gear ? ' trials on finalists · ' : ' trials per combat test · ')
             : '') +
           'Snapshot ' +
-          new Date().toLocaleTimeString(),
+          new Date().toLocaleTimeString(undefined, { hour: '2-digit', minute: '2-digit', hour12: false }),
       );
     } catch (error) {
+      job.controller.abort();
       if (job === plannerJob) clearPlanner(error.message || 'Comparison failed. Check Toolasha.');
     }
   }
