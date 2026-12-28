@@ -17,19 +17,20 @@ Click **Pathfinder** to open the panel. Click again or press **Esc** while using
 - Each percentage estimates the chance of success on **one attempt**. Green starts at 70%, amber at 30%, and red means below 30%. An ellipsis means the estimate is pending. A dash means it’s unavailable.
 - **Route** marks the next room in gold and the projected path to the exit in lavender. Select a challenge for its loadout and odds, or a treasure room (◇) or exit for its rewards.
 - **Treasure + exit** is the default. It suggests an already reachable side chest when the torch budget covers one extra entry after allowing for the exit path and estimated retries on known challenges. **Exit first** skips side trips. Both modes favor treasure along efficient routes.
+- **Beacons** are suggested on the live map when a route needs a shroud or a visible challenge has less than 70% success. The guide budgets a third of your remaining beacons per floor, rounded up.
 - **Simulation** lets you change combat trials, toggle map labels and recalculate after changing gear. Keep **Toolasha sim** selected for automatic estimates.
 - **Skips** has a **Calculate skips** button for suggested thresholds. On the game’s **Automation** tab, Pathfinder stays beside the settings as you scroll. Scroll within Pathfinder to see more results. On narrow screens, click Pathfinder again to close the drawer and reach the controls underneath. Pathfinder leaves your game settings alone.
 
 ## Plan upgrades
 
-Open **Planner** and set **Success per try** to your minimum chance on one attempt, such as 30% or 40%. Pathfinder searches room levels 20 to 320. Combat results vary with sampling. Increase trials under **Simulation** to check close calls.
+Open **Planner** and set **Success per try** to your minimum chance on one attempt, such as 30% or 40%. Pathfinder searches from level 20 and expands the search until the estimated odds fall below your target. Combat results vary with sampling. Increase trials under **Simulation** to check close calls.
 
 For **Gear & books**, choose an objective.
 
 | Objective | How Pathfinder compares upgrades |
 | --- | --- |
-| **Optimal** (default) | Favors the highest average total of Labyrinth Tokens earned from exits through Floor 15. Deeper exits carry more weight. |
-| **Target floor** | Favors the highest chance of clearing the chosen exit from Floor 1. Average exit tokens break ties. |
+| **Optimal** (default) | Favors the highest average total of Labyrinth Tokens earned from all exits in a run. Deeper exits carry more weight. |
+| **Target floor** | Favors the highest chance of clearing the chosen exit from Floor 1. You can enter a floor above 15. Average tokens over the full run break ties. |
 | **Spread** | Rewards level gains across many room types, with diminishing weight for each extra level on the same room. |
 | **Focus** | Maximizes total level gains for one room, a gear group, combat or skilling. The run forecast uses your current loadouts for all other rooms. |
 
@@ -62,7 +63,9 @@ Prices use Toolasha's cached asks for finished items at the listed enhancement. 
 
 ### Reading the forecast
 
-For Optimal and Target floor, Pathfinder compares shortlisted plans on the same simulated maps. For all four objectives, **Exit odds and supplies** then compares your current and proposed loadouts on 1,024 fresh runs from Floor 1. Each row shows the chance of clearing that exit from the start and average shrouds left on arrival among runs that reached the floor. Small differences can be sampling noise.
+For Optimal and Target floor, Pathfinder compares shortlisted plans on the same simulated maps. For all four objectives, **Exit odds and supplies** then compares your current and proposed loadouts on 1,024 fresh runs from Floor 1. Runs continue until they cannot clear the next exit, even past the selected target. The table extends through the first exit neither setup cleared and includes the selected target if it lies farther ahead.
+
+Each row shows the chance of clearing that exit from the start and average shrouds left on arrival among runs that reached the floor. A room labeled **320 (F16)** can appear on Floors 15 and 16. The label tells you where that room can occur. Use the exit table to see whether upgrades save enough retries and shrouds to clear the entire floor more often. A larger budget can improve those odds without changing the deepest exit seen. Small differences can be sampling noise.
 
 The model samples all 20 room types evenly, interpolates odds between tested levels and treats rooms below your minimum as requiring a detour or shroud. It reveals neighbors as it moves, saves beacons for harder floors and can reroute after exhausting retries. Attempts, treasure rooms and exits use torches subject to preservation. A shroud can fail depending on tier and room level. The model assumes shrouds use no entry torch. Only exit tokens count toward the reward estimate. Treasure loot, other drops and run time are excluded. Actual maps, purchases and play choices can change the result.
 
