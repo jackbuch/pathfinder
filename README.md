@@ -40,7 +40,11 @@ For **Gear & books**, choose an objective.
 
 **Inputs and assumptions** shows a snapshot of the data Toolasha supplied. This includes equipment, inventory, house rooms, combat shrines, achievements, talismans, crates and Labyrinth upgrades. For saved skilling sets on Toolasha 3.42.6, Pathfinder adds applicable slotted talisman stats for the set's belt. The built-in combat fallback can omit talismans. Rerun after changing gear, prices or settings.
 
-The planner screens eligible equipment from the game catalog at available enhancement levels, including refined (★) purchases. It uses equipment stats and cost to build a shortlist of individual changes and mixed sets across the budget, alongside preset builds. Room simulations decide which changes qualify. The **Inputs and assumptions** section includes test counts.
+The planner screens eligible equipment from the game catalog at available enhancement levels, including refined (★) purchases. Equipment stats and cost help select initial sets. When a preset is missing a listing, Pathfinder also tries nearby available enhancements. Room simulations decide which changes qualify.
+
+After building a shopping list, Pathfinder checks whether another room in the same group can use that gear. For example, a Siren assigned a nature loadout can try the ranged equipment selected for Salamander or Dryad. Matching purchases count once. A second pass tests individual upgrades on proposed sets, some combinations of those upgrades and up to 16 Anchorbound and Maelstrom body and leg pairings, including mixed and refined versions. Availability, skill requirements and budget limit the comparisons.
+
+Expand **Gear tests by room** to see which refined purchases reached simulation, how many armor pairings were checked and how shared gear performed in screening. **Inputs and assumptions** includes total test counts. Short screens narrow the field before longer checks. This is a limited search, so a remaining balance does not prove every affordable upgrade was ruled out.
 
 Combat comparisons test ability choices and order on current and shortlisted gear. For example, ranged tests try Invincible with Provoke early or late. Pathfinder also compares selected **Invincible** triggers against default timing with the same gear and ability bar. These include missing HP, enemy buffs and, for Mimic, **My Toughness active AND Target enemy’s Frenzy active**. Available abilities, prices and budget can limit which tests run.
 
