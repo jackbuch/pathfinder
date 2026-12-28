@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         MWI • Labyrinth exit guide
 // @namespace    local.mwi.exitguide
-// @version      1.4.0
+// @version      1.5.0
 // @description  Pathfinder uses Toolasha's Lab Sim to show room odds, suggest routes and skips, and compare gear and Labyrinth boosts.
 // @match        https://www.milkywayidle.com/*
 // @match        https://milkywayidle.com/*
@@ -20,7 +20,7 @@
   const plans = {"keys":["salamander","dryad","siren","mimic","frost_sniper","pyre_hunter","shadow_archer","cyclops","giant_mantis","giant_scorpion","milking","foraging","woodcutting","cheesesmithing","crafting","tailoring","cooking","brewing","alchemy","enhancing"],"monsters":["salamander","dryad","siren","mimic","frost_sniper","pyre_hunter","shadow_archer","cyclops","giant_mantis","giant_scorpion"],"cuts":[[234,248,250,298,247,247,254,278,309,281,213,212,234,222,254,213,202,204,203,201],[239,259,255,306,260,258,268,284,314,286,214,212,235,222,254,214,204,206,205,202]],"now":[[891818,893636,885455,847273,837273,840000,795455,798182,778182,749091,739091,720000,691818,683636,721818,678182,672727,630909,639091,590000,577667,557000,550000,539333,506333,465333,462000,444000,431667,395333,376333,366667,344000,340333,325667,294667,275333,275000,249333,242667,222667,213667,169667,157667,157333,127000,114333,103667,91000,78000,71000,60333,61333,56667,40667,39000,35667,27667,24000,23667,18667,15333,12667,12000,9000,9091,5455,11818,5455,5455,4545,2727,3636,1818,2727,0,1818,0,0,0,3125,3125,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[996875,1000000,993750,993750,993750,996875,990625,996875,990625,996875,990625,993750,981250,982727,980909,969091,970909,970909,963636,942727,938182,947273,930000,921818,900909,907273,877273,867273,866364,837273,812727,796364,794545,760000,728333,715667,665333,658667,642333,594667,570000,547333,504667,486667,458667,410333,366000,342000,322667,290000,269000,238000,231000,209000,162000,149667,130333,123000,105333,92333,74000,63000,60667,55667,42667,39000,23333,24333,19667,16667,7667,8333,10667,6667,2333,2667,4333,1000,1667,1818,0,909,3636,0,0,909,0,0,0,909,0,909,0,0,0,0,0,0,0,0],[996875,993750,996875,990625,993750,987500,984375,984375,975000,978125,987500,984375,981250,953125,968750,949091,951818,939091,930909,930000,915455,909091,904545,885455,860909,858182,829091,816364,815455,784545,744545,759091,753636,710000,704545,678182,663000,625667,621333,576667,556000,517333,502000,467000,464000,443667,422333,391333,357000,324333,326667,294000,259333,238667,202000,179000,154667,136667,115667,102667,90000,78333,59000,61000,52000,51333,38667,35333,24000,18000,20667,13000,11667,12000,10333,9333,6333,4333,4333,2667,1667,0,0,1818,909,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,996875,1000000,996875,993750,987500,987500,981250,996875,987500,981250,984375,975000,984375,984375,984375,978125,968750,962727,944545,912727,910000,880000,933636,931818,941818,877273,859091,801818,840000,856364,836364,867273,850000,835455,707273,721818,815455,747273,721667,634000,632333,628000,664667,553333,466333,499667,427000,460000,503333,458000,461333,427333,444667,284333],[1000000,1000000,1000000,1000000,996875,996875,990625,1000000,1000000,990625,987500,987500,990000,988182,975455,978182,976364,971818,963636,959091,950909,945455,936364,930000,916364,897273,900000,877273,853636,820909,818182,800909,769091,742333,714667,694000,678000,640667,611000,569667,552333,517000,477333,459000,421667,374667,357667,345667,295333,268000,241000,232000,197333,163000,159000,144333,129333,106333,91333,79333,77000,60333,53000,48667,35000,26000,24667,19000,14000,14667,8667,9000,7333,4667,4333,3667,3667,3000,909,3636,1818,909,0,909,0,0,909,0,0,0,0,0,0,0,0,0,0,0,0,0],[1000000,1000000,1000000,1000000,996875,1000000,1000000,1000000,993750,993750,993750,1000000,990909,983636,986364,983636,973636,972727,970909,963636,941818,943636,938182,916364,889091,897273,860909,857273,842727,826364,804545,798182,779091,723000,721333,673667,639667,620667,589000,550667,531000,507667,471667,446667,395667,365333,332333,306000,272333,261667,222000,196000,168667,154333,135333,115667,105333,74333,73000,62333,52667,44667,32667,34000,22667,17667,17333,11000,7333,6667,5000,5000,4333,5667,1667,2667,1667,1333,1818,1818,909,0,909,909,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,996875,1000000,1000000,1000000,1000000,996875,993750,993750,996875,990625,990625,989091,983636,983636,982727,968182,960000,968182,956364,942727,940909,930000,934545,912727,898182,896364,869091,866364,831818,814545,791818,755455,726333,707000,663000,645000,612333,581667,565333,540000,507667,470333,447667,414333,392000,345000,328000,294000,255000,255000,227000,207667,182667,150000,143667,125667,100333,103667,88000,63667,59000,50000,36000,32333,23667,22333,22000,19333,17333,8000,10667,4000,3000,3667,2667,2000,1333,909,0,0,909,1818,0,0,0,0,0,0,0,0,0,0],[993750,1000000,996875,993750,993750,993750,993750,1000000,990625,993750,993750,987500,996875,996875,996875,981250,984375,987500,984375,984375,971875,978125,959375,971875,962500,987500,971875,962500,946875,971875,953125,937500,928125,943750,943750,943750,934375,925000,928125,925000,875000,890625,862500,875455,858182,853636,840909,840000,823636,810000,798182,788182,779091,764545,722727,726364,703636,692727,710909,693636,644545,607273,584545,617273,571333,546667,521333,503333,505000,480667,458667,457667,415333,405000,375667,370000,365667,330333,296000,294667,260000,244667,246333,218000,214000,201667,191000,175667,155333,149000,139667,130667,122000,110667,105000,98667,86000,71000,67333,68000],[1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,996875,1000000,1000000,1000000,1000000,1000000,1000000,996875,1000000,1000000,1000000,1000000,996875,1000000,1000000,993750,996875,987500,993750,981250,1000000,990625,990625,984375,978125,978125,990625,971875,987500,965625,965625,975000,962500,965625,931250,934375,959375,931250,921875,934375,909375,906250,900000,912500,893750,881250,887500,853636,821818,825455,831818,806364,779091,790000,767273,760000,756364,722727,719091,711818,672727,653636,656364,626364,623636,580909,559091,574545,526667,514333,511667,493000,476333],[993750,996875,1000000,1000000,996875,987500,990625,1000000,993750,993750,993750,993750,993750,993750,987500,975000,971875,971875,987500,959375,978125,978125,953125,956250,962500,925000,962500,931250,950000,912500,925000,943750,921875,906250,912500,893750,890625,903125,881250,862500,846875,834375,815625,775000,796875,787500,822727,769091,756364,771818,751818,754545,744545,730000,719091,698182,680909,681818,645455,638182,629091,635455,611818,608182,560909,530909,543636,501333,505333,503000,464667,469333,440333,426667,410333,406000,379333,364667,352333,343333,324333,318000,308000,279333,268667,255667,242333,220667,235333,205333,194667,189000,185000,173333,151667,145000,146333,134333,107667,119667],[763789,741273,717542,692641,666631,639587,611602,582780,553243,523125,492574,461748,334208,305721,278031,251287,225631,201188,178070,156373,136173,117524,100461,84996,71122,58806,48000,38635,30627,12569,9353,6811,4843,3353,2253,1463,915,547,310,165,82,37,16,16,16,16,16,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[755825,732868,708709,683401,657010,629616,601316,572222,542460,412051,382233,352784,323870,295653,268287,241919,216685,192707,170091,148925,129278,111197,94709,79820,66511,54745,44467,19581,15030,11327,8365,6041,4256,2916,1937,1241,764,449,249,130,62,27,16,16,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[993415,991962,990231,988180,985760,982919,979598,975734,971260,966101,960182,953419,945729,937024,927217,916219,903943,836643,816916,795611,772718,748247,722228,694711,665771,635507,604043,571527,538130,504047,469493,434703,399923,365411,331432,298250,266122,164819,141274,119695,100145,82654,67212,53775,42264,32571,24561,18076,12946,8991,6029,3882,2385,1386,754,378,171,46,46,46,46,46,46,46,46,46,46,46,46,46,46,46,46,46,46,46,14,14,14,14,14,14,14,14,14,14,14,14,14,14,14,14,14,14,14,14,4,4,4,4],[916041,904936,892768,879493,865072,849473,832674,814659,795424,774975,753332,730525,706597,681607,655626,628737,601039,572643,414593,385980,357758,330070,303054,276840,251552,227300,204185,182294,161696,142448,124590,108142,93112,79488,67243,56338,46716,38313,31052,11155,8542,6438,4769,3466,2467,1717,1165,768,491,302,179,101,54,27,12,5,3,3,3,3,3,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[999988,999983,999976,999967,999955,999939,999917,999889,999852,999804,999138,998899,998600,998231,997777,997221,996544,995724,994737,993553,992143,990468,988492,986169,983454,980293,976632,972412,967568,962036,955745,948626,940605,931609,921566,910406,826795,807439,786723,764657,741264,716586,690679,663619,635496,606418,576512,545916,514788,483293,451610,419925,388430,357320,326787,297022,268204,240506,214083,189073,165596,143748,123599,57122,46749,37773,30101,23630,18251,13849,10306,7507,5340,3699,2488,1618,1013,606,345,185,92,42,25,25,25,25,25,25,25,5,5,5,5,5,5,5,5,5,5,5],[782476,761260,738867,596395,568616,540345,511709,482839,453876,424962,396243,367864,339967,312694,286177,260542,235905,212370,190029,168958,149219,130857,113900,53673,44870,37153,30452,24690,19788,15663,12235,9420,7142,5324,3897,2795,1962,1343,895,579,362,217,125,17,8,4,2,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[374857,347678,321058,295120,269981,245747,222516,200375,179398,159646,81396,69953,59663,50478,42345,35204,28989,23631,19055,15189,11958,9290,7115,5365,3978,2896,2067,1442,982,202,125,74,42,23,12,6,3,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[430382,402469,374857,347678,321058,295120,269981,245747,222516,200375,179398,159646,141165,123988,59663,50478,42345,35204,28989,23631,19055,15189,11958,9290,7115,5365,3978,2896,2067,1442,982,651,419,74,42,23,12,6,3,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[397307,369765,342680,316178,290381,265402,241347,218313,196383,175630,156111,79179,67953,57872,48887,40944,33980,27930,22722,18284,14542,11421,8850,6759,5081,3755,2724,1936,1346,912,186,114,67,38,20,10,5,2,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[329891,310972,292522,274575,257163,240312,224047,208389,193354,178957,165206,152109,139669,127886,116757,106275,96433,87218,78618,70617,63197,56339,50022,44224,38923,34095,29715,25758,22200,19016,16180,13669,11457,9521,7838,6385,5142,4087,3201,2465,1861,1374,987,686,457,360,360,360,360,360,360,360,360,360,360,360,360,360,360,360,360,360,360,360,360,360,360,360,360,360,360,360,360,360,360,360,360,360,360,360,360,360,360,360,360,360,360,360,360,360,360,360,360,360,360,360,360,360,360,360]],"max":[[952667,954000,931333,936000,913333,906000,896667,888667,892667,855333,835333,842667,817333,795333,784667,782667,753947,748158,723158,711579,683158,655263,647632,640000,606842,563158,570789,560263,518421,499474,486053,478684,468421,430000,414474,372368,384737,352368,326053,318421,305000,297895,262368,244737,242105,228947,210526,198947,192632,182632,165000,151053,150000,130789,100789,92895,91316,77632,70263,67368,58421,51053,46842,43421,35526,34000,26667,20000,28000,19333,21333,14667,6667,12000,10667,7333,8667,9333,2667,6000,4667,7333,2000,0,2500,2500,2500,2500,0,2500,0,0,0,0,0,0,0,0,0,0],[1000000,1000000,1000000,1000000,1000000,997500,997500,997500,995000,1000000,997500,990000,995000,995000,990000,985000,990000,985000,988000,988000,980667,983333,976000,972667,968667,964000,952000,947333,934000,937333,918667,912000,914667,893333,890000,864000,847105,835526,813947,812895,782632,769211,746053,721316,714737,674474,659737,631842,604474,586316,559737,525000,497895,473421,426053,406579,387105,352632,329211,316316,274474,257368,246579,217368,206579,185526,153158,147632,132895,120263,98421,102368,66053,55263,55789,47632,42368,32632,30789,27105,21842,17368,15526,12368,9474,3333,9333,4667,4000,2000,2000,3333,667,667,2000,667,0,0,667,0],[1000000,997500,1000000,1000000,997500,997500,992500,995000,995000,992500,985000,995000,992500,990000,987500,977500,980000,967500,969333,960000,956000,962667,952000,936667,912000,908000,908667,890667,882667,857333,854667,836667,827333,820667,780000,776667,755789,741842,720789,691053,662105,651053,622632,618421,600000,556053,538684,506316,484737,473421,457105,432105,393684,369737,332895,308158,295789,265000,261842,221053,223158,195526,184737,157632,149211,136579,122105,101053,96316,79737,74737,70000,65263,49474,49474,43158,36842,29211,26053,24211,19737,20789,17632,15263,12895,5333,5333,6667,4667,4667,2000,2000,1333,0,1333,0,0,0,0,0],[1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,997500,1000000,997500,997500,995000,1000000,1000000,995000,1000000,995000,997500,1000000,985000,990000,990000,972500,982500,992500,942500,965000,980000,970000,947500,950000,935000,922500,932500,935000,922500,865000,907500,888667,860667,825263,782368,816579,816316,785526,765789,748684,766842,736842,698158,701579,652105,625526,634474,583158,561579,527368,512105,505263,459737],[1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,997500,997500,997500,995000,997500,990000,994667,998000,996667,994000,990667,988000,986000,985333,972667,970000,966667,968000,965333,944667,950667,936000,906667,908667,892632,879211,862895,827895,810000,798421,773684,759474,720000,709474,668684,633158,607895,576316,560526,523947,491053,463421,438684,392632,373947,322895,298421,285000,250263,219737,204211,184737,157632,150000,119474,111053,87105,76579,71579,58421,45789,41053,36316,28684,25789,20000,17632,12632,10789,7895,6579,6053,4737,3333,667,1333,1333,0,1333,667,2667,667,667,0,0,0],[1000000,1000000,1000000,997500,1000000,1000000,1000000,1000000,1000000,1000000,997500,1000000,992500,1000000,1000000,997500,1000000,995000,992500,989333,991333,990667,988000,989333,975333,983333,972667,958667,958667,936667,947333,941333,938000,923333,926667,902667,888000,870263,855789,837632,814474,800263,786842,756316,737368,706053,672368,668421,641053,596579,547895,534211,502632,461316,425526,392368,376053,336842,303947,291316,276316,232895,212368,187368,156053,139474,126316,115526,102105,85263,75526,62105,47105,44737,42368,30000,27895,19737,19474,11842,13684,8421,8947,7368,7368,5263,6667,3333,1333,2667,2667,2000,0,0,667,667,0,0,667,0],[1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,997500,1000000,1000000,995000,997333,996667,996000,994667,995333,990667,992000,985333,988667,973333,976667,974667,972667,958667,960667,942667,929333,931333,905789,902895,886842,865526,851579,845526,809474,790789,774211,744474,703421,689211,657105,627895,598421,570526,520526,477895,446053,421316,403158,349474,327895,306842,285526,248947,216053,191053,180000,157105,141316,114737,109474,96579,76053,67105,56053,48684,38421,29737,25263,22368,18421,15789,12368,9211,7632,6579,2895,3333,3333,2000,2667,0],[1000000,992500,1000000,1000000,1000000,995000,987500,995000,997500,1000000,1000000,1000000,997500,990000,990000,987500,995000,995000,985000,985000,985000,990000,985000,970000,990000,980000,982500,975000,977500,970000,957500,957500,955000,947500,935000,927500,920000,957500,930000,930000,897500,925000,895000,895000,885000,902500,880000,851333,871333,834000,852000,819333,806667,793333,765333,759333,774000,726000,731333,718000,720000,692000,665333,637333,632667,624211,616316,588684,579211,572895,558421,529211,508684,492105,485263,465789,445526,427632,405526,392632,379211,376842,354474,328947,315789,299737,284211,278947,246053,228684,229474,216579,194737,177895,160000,149737,148421,134737,122105,124474],[1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,997500,1000000,1000000,1000000,1000000,1000000,1000000,997500,1000000,997500,997500,997500,1000000,995000,1000000,992500,992500,995000,990000,995000,995000,982500,987500,987500,985000,987500,982500,980000,965000,972500,977500,952500,947500,962500,955000,962500,917500,922500,912500,905000,907500,915000,855000,867500,883333,882667,853947,836053,833158,828947,811579,798684,782632,767105,746316,724474,731842,707105,707105,662368,660789,649737,629474,606316,599211,573947],[997500,992500,1000000,987500,995000,987500,997500,997500,990000,990000,992500,990000,985000,990000,985000,985000,985000,987500,975000,955000,970000,972500,970000,975000,957500,960000,960000,950000,940000,940000,927500,940000,907500,932500,925000,930000,940000,900000,882500,865000,877500,867500,840000,857500,832500,840000,825000,827333,801333,778667,773333,767333,775333,754667,731333,716667,716667,703333,690667,676000,676667,630000,640667,633333,646000,594474,604211,576579,554211,545263,525000,519474,499737,486316,485526,470789,441316,418158,405526,398421,385000,370000,345000,346316,334737,319737,301316,290526,281579,273421,241053,238947,228947,211579,209474,194737,173421,187105,162368,151053],[799286,778353,756083,732498,707637,681555,654321,626027,596777,566694,535918,504603,374559,344315,314680,285831,257937,231156,205633,181497,158858,137804,118400,100687,84682,70376,57736,46708,37213,15730,11763,8608,6151,4279,2889,1885,1183,710,405,217,108,49,21,21,21,21,21,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[755825,732868,708709,683401,657010,629616,601316,572222,542460,412051,382233,352784,323870,295653,268287,241919,216685,192707,170091,148925,129278,111197,94709,79820,66511,54745,44467,19581,15030,11327,8365,6041,4256,2916,1937,1241,764,449,249,130,62,27,16,16,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[995369,994284,992976,991409,989539,987320,984697,981613,978004,973798,968922,963295,956831,949441,941032,931510,920780,861587,843589,823971,802699,779755,755142,728883,701025,671643,640835,608728,575478,541266,506301,470813,435054,399294,363813,328898,294837,186981,161068,137146,115320,95654,78173,62857,49649,38453,29140,21552,15511,10825,7293,4719,2913,1701,929,468,213,59,59,59,59,59,59,59,59,59,59,59,59,59,59,59,59,59,59,59,18,18,18,18,18,18,18,18,18,18,18,18,18,18,18,18,18,18,18,18,6,6,6,6],[916041,904936,892768,879493,865072,849473,832674,814659,795424,774975,753332,730525,706597,681607,655626,628737,601039,572643,414593,385980,357758,330070,303054,276840,251552,227300,204185,182294,161696,142448,124590,108142,93112,79488,67243,56338,46716,38313,31052,11155,8542,6438,4769,3466,2467,1717,1165,768,491,302,179,101,54,27,12,5,3,3,3,3,3,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[999988,999983,999976,999967,999955,999939,999917,999889,999852,999804,999138,998899,998600,998231,997777,997221,996544,995724,994737,993553,992143,990468,988492,986169,983454,980293,976632,972412,967568,962036,955745,948626,940605,931609,921566,910406,826795,807439,786723,764657,741264,716586,690679,663619,635496,606418,576512,545916,514788,483293,451610,419925,388430,357320,326787,297022,268204,240506,214083,189073,165596,143748,123599,57122,46749,37773,30101,23630,18251,13849,10306,7507,5340,3699,2488,1618,1013,606,345,185,92,42,25,25,25,25,25,25,25,5,5,5,5,5,5,5,5,5,5,5],[818771,799326,778596,645437,618132,590081,561401,532222,502682,472930,443118,413403,383944,354901,326429,298679,271795,245911,221148,197615,175402,154586,135222,66111,55540,46211,38058,31003,24963,19851,15575,12045,9171,6865,5045,3634,2560,1759,1177,763,478,288,166,24,12,5,2,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[422886,394187,365837,337981,310758,284300,258733,234172,210721,188469,99862,86261,73942,62871,53002,44279,36637,30006,24309,19466,15394,12012,9239,6996,5209,3807,2727,1910,1306,279,173,103,59,32,16,8,4,1,1,1,1,1,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[480755,451791,422886,394187,365837,337981,310758,284300,258733,234172,210721,188469,167492,147851,73942,62871,53002,44279,36637,30006,24309,19466,15394,12012,9239,6996,5209,3807,2727,1910,1306,868,560,103,59,32,16,8,4,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[446406,417528,388883,360614,332866,305775,279474,254085,229723,206488,184468,97234,83873,71790,60946,51294,42778,35330,28878,23346,18652,14715,11453,8784,6631,4921,3584,2557,1783,1213,256,157,93,53,28,14,7,3,1,1,1,1,1,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[343217,323724,304689,286148,268137,250688,233827,217578,201961,186992,172685,159046,146083,133795,122182,111239,100958,91328,82336,73967,66203,59025,52411,46340,40788,35730,31140,26994,23266,19928,16956,14324,12005,9976,8212,6690,5387,4281,3353,2581,1949,1438,1033,718,479,377,377,377,377,377,377,377,377,377,377,377,377,377,377,377,377,377,377,377,377,377,377,377,377,377,377,377,377,377,377,377,377,377,377,377,377,377,377,377,377,377,377,377,377,377,377,377,377,377,377,377,377,377,377,377]]};
   const id = 'mwi-local-exit-guide';
   if (document.getElementById(id)) return;
-  const guideVersion = '1.4.0';
+  const guideVersion = '1.5.0';
 
   const gridSelector = '[class*="LabyrinthPanel_roomGrid"]';
   const tabSelector = '[class*="LabyrinthPanel_labyrinthTab"]';
@@ -857,6 +857,50 @@ input {
 #planResults summary {
   font-weight: 500;
 }
+.recommendations > tr:not(.loadout) {
+  cursor: pointer;
+}
+.recommendations > tr:nth-child(4n + 3) {
+  background: var(--color-midnight-700, #20212f);
+}
+.recommendations button {
+  background: none;
+  padding: 0;
+  font-weight: 500;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+.recommendations button::before {
+  content: '▸ ';
+  color: var(--pf-muted);
+}
+.recommendations button[aria-expanded='true']::before {
+  content: '▾ ';
+}
+.recommendations .changed {
+  color: var(--color-jade-400, #59d0b9);
+}
+#planResults .loadout > td {
+  background: var(--color-midnight-900, #131419);
+  padding: var(--pf-pad);
+  border-left: 2px solid var(--pf-blue);
+}
+.loadout ul {
+  list-style: none;
+  padding: 0;
+  margin: var(--pf-pad) 0;
+}
+.loadout li {
+  margin-top: 2px;
+}
+.loadout thead {
+  position: static;
+}
+@container (max-width: 17rem) {
+  #planResults .recommendations > tr > td {
+    white-space: normal;
+  }
+}
 #status {
   font-size: var(--font-size-md, 1rem);
   font-weight: 600;
@@ -1108,14 +1152,11 @@ tbody tr:hover {
         </div>
         <div class="row controls">
           <label>Rooms<select id="planScope"><option value="all">All 20 rooms</option><option value="combat">Combat</option><option value="skill">Skilling</option></select></label>
-          <label id="planStock">Expert shrouds<input id="planShrouds" type="number" min="0" max="12" step="1" placeholder="Auto"></label>
+          <label id="planBudgetLabel">Budget (M)<input id="planBudget" type="number" step="0.000001" min="0" max="10000000" placeholder="No limit"></label>
         </div>
-        <div id="planMoney">
-          <div class="row controls">
-            <label>Budget (M)<input id="planBudget" type="number" step="any" min="0" max="10000000" value="4000" placeholder="No limit"></label>
-            <label>Keep (M)<input id="planReserve" type="number" step="any" min="0" value="100"></label>
-          </div>
-          <label id="planEstimateLabel"><input id="planEstimates" type="checkbox">Allow market values for missing asks</label>
+        <div id="planMoney" class="row controls">
+          <label id="planStock">Expert shrouds<input id="planShrouds" type="number" min="0" max="12" step="1" placeholder="Auto"></label>
+          <label id="planEstimateLabel"><input id="planEstimates" type="checkbox">Use market values for missing asks</label>
         </div>
         <p id="planHint"></p>
         <button type="button" id="planStart">Find upgrades</button>
@@ -1124,7 +1165,8 @@ tbody tr:hover {
         <details><summary>Inputs and assumptions</summary>
           <div id="planInputs"></div>
           <p>Levels are estimated at your success target. Combat uses samples. Recheck small differences at more trials. A +1 means one more enhancement on a replacement item. Prices cover buying finished items with no resale credit. Check listings and available quantities before buying.</p>
-          <p>Clear the budget to see independent upgrades. A budget searches combinations of tested options, sharing matching purchases. Gear sets keep other slots and use the listed ability order with default triggers. Book costs round up from the current level, ignoring partial XP.</p>
+          <p>Clear Budget to compare rooms independently. With a budget, rooms share matching purchases. The search screens eligible gear, including refined items (★), and tests ability combinations and order with default triggers. Book costs round up from the current level, ignoring partial XP.</p>
+          <p>F numbers show the deepest modeled floor containing the room level. A level of 200 can appear on Floors 9 and 10, so it shows F10. The search ends at level 320 on Floor 15.</p>
           <p>With a budget and all rooms, the depth model averages 256 simulated runs through Floor 15. It sees each map, takes right or down steps, and spends an Expert shroud below your target. It assumes enough torches and treats passing rooms as clearable. Actual exits depend on retries, fog and supplies.</p>
           <p>Lab boosts compare each next level at one room level above each current cutoff, within levels 20–320. Efficiency is the average gain in percentage points per 100 tokens across the selected rooms. Each boost is tested separately.</p>
         </details>
@@ -1380,6 +1422,18 @@ tbody tr:hover {
       total += item.price * item.quantity;
     }
     return total;
+  }
+
+  function levelText(level) {
+    if (level < 20) return '<20';
+    const floor = Math.min(15, Math.floor(level / 20));
+    return (level === 320 ? '320+' : level) + ' (F' + floor + ')';
+  }
+
+  function recommendedOption(row, chosen) {
+    return row.options.find(
+      (option) => option.level > row.level && !option.uncertain && (!chosen || chosen.has(option)),
+    );
   }
 
   function rankPlans(a, b) {
@@ -1658,20 +1712,27 @@ tbody tr:hover {
     giant_scorpion: ['watchful_relic', 'mystic_aura elemental_affinity quick_aid entangle life_drain'],
   };
 
-  function trialBar(inventory, bar, items) {
+  function trialBar(inventory, bar, items, useLearned = false) {
     const { client, learned, counts, quote, eligible } = inventory;
-    if (inventory.skills.get('/skills/intelligence') < client.abilitySlotsLevelRequirementList.at(-1))
-      return null;
+    const intelligence = inventory.skills.get('/skills/intelligence') || 0;
+    const slots = client.abilitySlotsLevelRequirementList
+      .slice(1)
+      .filter((level) => level <= intelligence).length;
+    if (!slots) return null;
     const abilities = [];
-    for (const key of bar.split(' ')) {
+    for (const key of bar.split(' ').slice(0, slots)) {
       const hrid = '/abilities/' + key;
       const book = client.itemDetailMap['/items/' + key];
       if (!book?.abilityBookDetail || !eligible(book.abilityBookDetail)) return null;
       const current = learned.get(hrid) || 0;
-      const level = Math.max(
-        current,
-        { spike_shell: 60, provoke: 40 }[key] || (client.abilityDetailMap[hrid].isSpecialAbility ? 30 : 50),
-      );
+      const level =
+        useLearned && current
+          ? current
+          : Math.max(
+              current,
+              { spike_shell: 60, provoke: 40 }[key] ||
+                (client.abilityDetailMap[hrid].isSpecialAbility ? 30 : 50),
+            );
       const xp = client.levelExperienceTable[level] - client.levelExperienceTable[current];
       const count =
         Math.ceil(xp / book.abilityBookDetail.experienceGain) +
@@ -1744,14 +1805,20 @@ tbody tr:hover {
     };
   }
 
-  function gearCandidates(profile, inventory, detailed) {
+  function gearCandidates(profile, inventory, detailed, budget) {
     const options = [];
     const enhancements = [];
     const seen = new Set();
-    const add = (name, changes) => {
+    const add = (name, changes, bar = null) => {
       const items = [];
       const candidate = previewEquipment(profile, inventory, changes, items);
-      if (candidate) options.push({ name, profile: candidate, items });
+      if (!candidate) return;
+      if (bar) {
+        const abilities = trialBar(inventory, bar, items, true);
+        if (!abilities) return;
+        candidate.player.abilities = abilities;
+      }
+      options.push({ name, profile: candidate, items, kit: !!bar });
     };
     for (const [slot, item] of Object.entries(profile.equipment)) {
       if (!item) continue;
@@ -1794,7 +1861,35 @@ tbody tr:hover {
       }
       if (pack.length > 1) add(nice(profile.key) + ' set', pack);
     }
-    const identity = (p) => JSON.stringify(p.combat ? [p.player.equipment, p.player.abilities] : p.metrics);
+    const limit = budget ?? Infinity;
+    const currentStyle = profile.combat && weaponStyle(profile.equipment, inventory.client);
+    const suggested = profile.combat && kitStyle(profile.key, inventory.client);
+    for (const style of new Set([currentStyle, suggested])) {
+      if (profile.combat && !style) continue;
+      const bar = style !== currentStyle ? combatSets[profile.key][1] : null;
+      const books = [];
+      if (bar && !trialBar(inventory, bar, books, true)) continue;
+      const remaining = limit - totalPrice(combinePurchases([], books));
+      if (remaining < 0) continue;
+      const packs = upgradePacks(profile, inventory, style, Number.isNaN(remaining) ? Infinity : remaining);
+      for (const changes of packs) {
+        if (
+          bar &&
+          !changes.some(
+            ([key]) =>
+              inventory.client.itemDetailMap['/items/' + key].equipmentDetail.combatStats?.combatStyleHrids,
+          )
+        )
+          continue;
+        const label =
+          changes.length === 1
+            ? inventory.client.itemDetailMap['/items/' + changes[0][0]].name + ' +' + changes[0][1]
+            : nice(style || profile.key) + ' set';
+        add(label, changes, bar);
+      }
+    }
+    const identity = (p) =>
+      JSON.stringify(p.combat ? [Object.entries(p.player.equipment).sort(), p.player.abilities] : p.metrics);
     seen.add(identity(profile));
     return options.filter((option) => {
       const key = identity(option.profile);
@@ -1805,12 +1900,306 @@ tbody tr:hover {
     });
   }
 
+  function equipmentCatalog(inventory, budget) {
+    const { client, owned, eligible, quote } = inventory;
+    const entries = [];
+    for (const item of Object.values(client.itemDetailMap)) {
+      const detail = item.equipmentDetail;
+      if (!detail || !eligible(detail)) continue;
+      const key = keyName(item.hrid);
+      const held = owned.get(item.hrid) ?? -1;
+      const levels = [];
+      if (held >= 0) levels.push({ level: held, cost: 0 });
+      if (item.isTradable) {
+        for (let level = held + 1; level < client.enhancementLevelTotalBonusMultiplierTable.length; level++) {
+          const price = quote(item, level).price;
+          if (price && (budget == null || price <= budget)) levels.push({ level, cost: price });
+        }
+        if (budget == null && held < 10 && !levels.some((l) => l.level >= 10))
+          levels.push({ level: 10, cost: Infinity });
+      }
+      if (levels.length) entries.push({ key, detail, levels, refined: key.endsWith('_refined') });
+    }
+    return entries;
+  }
+
+  function weaponStyle(equipment, client) {
+    const weapon = equipment['/equipment_types/main_hand'] || equipment['/equipment_types/two_hand'];
+    return keyName(client.itemDetailMap[weapon?.hrid]?.equipmentDetail?.combatStats?.combatStyleHrids?.[0]);
+  }
+
+  function kitStyle(key, client) {
+    const weapon = combatSets[key][0];
+    const stats = client.itemDetailMap['/items/' + weapon]?.equipmentDetail?.combatStats;
+    return keyName(stats?.combatStyleHrids?.[0]) || 'magic';
+  }
+
+  // Scores only narrow the catalog. Every recommendation still requires a room simulation.
+  function gearScore(stats, style, skill) {
+    if (skill)
+      return (
+        (stats[skill + 'Speed'] || 0) +
+        (stats.skillingSpeed || 0) +
+        (stats[skill + 'Efficiency'] || 0) +
+        (stats.skillingEfficiency || 0) +
+        2 *
+          ((stats[skill + 'ChallengeSuccess'] || 0) +
+            (stats.skillingChallengeSuccess || 0) +
+            (stats[skill + 'Success'] || 0)) +
+        (stats.skillingChallengeDoubleProgress || 0) +
+        (['foraging', 'milking', 'woodcutting'].includes(skill) ? stats.gatheringQuantity || 0 : 0)
+      );
+    const hit = (stats[style + 'Damage'] || 0) + (stats[style + 'Accuracy'] || 0) * 0.45;
+    const offense =
+      (stats.criticalRate || 0) +
+      (stats.attackSpeed || 0) +
+      (stats.abilityDamage || 0) +
+      (stats.abilityHaste || 0) / 100 +
+      (stats.castSpeed || 0) +
+      (style === 'magic'
+        ? (stats.fireAmplify || 0) + (stats.natureAmplify || 0) + (stats.waterAmplify || 0)
+        : stats.autoAttackDamage || 0);
+    const defense =
+      (stats.armor || 0) / 300 +
+      (stats.maxHitpoints || 0) / 3500 +
+      ((stats.waterResistance || 0) + (stats.fireResistance || 0) + (stats.natureResistance || 0)) / 1200 +
+      ((stats.magicEvasion || 0) +
+        (stats.rangedEvasion || 0) +
+        (stats.stabEvasion || 0) +
+        (stats.smashEvasion || 0) +
+        (stats.slashEvasion || 0)) /
+        30;
+    return (
+      hit +
+      offense +
+      defense +
+      (style === 'smash' ? stats.defensiveDamage || 0 : 0) +
+      (stats.talismanPower || 0)
+    );
+  }
+
+  function slotChoices(inventory, style, skill) {
+    const tag = style || skill;
+    if (inventory.byRole.has(tag)) return inventory.byRole.get(tag);
+    const choices = new Map();
+    const mult = inventory.client.enhancementLevelTotalBonusMultiplierTable;
+    for (const { key, detail, levels, refined } of inventory.catalog) {
+      const slot = detail.type;
+      if (slot.endsWith('_tool') && slot !== '/equipment_types/' + skill + '_tool') continue;
+      const stats = (skill ? detail.noncombatStats : detail.combatStats) || {};
+      if (stats.combatStyleHrids && !stats.combatStyleHrids.includes('/combat_styles/' + style)) continue;
+      const extra = (skill ? detail.noncombatEnhancementBonuses : detail.combatEnhancementBonuses) || {};
+      const base = gearScore(stats, style, skill);
+      const bonus = gearScore(extra, style, skill);
+      if (base <= 0 && bonus <= 0) continue;
+      if (!choices.has(slot)) choices.set(slot, []);
+      const slotOptions = choices.get(slot);
+      for (const { level, cost } of levels) {
+        slotOptions.push({ key, level, cost, refined, score: base + bonus * mult[level] });
+      }
+    }
+    for (const options of choices.values()) options.sort((a, b) => a.cost - b.cost || b.score - a.score);
+    inventory.byRole.set(tag, choices);
+    return choices;
+  }
+
+  function upgradePacks(profile, inventory, style, limit) {
+    const skill = profile.combat ? null : profile.key;
+    const slots = slotChoices(inventory, style, skill);
+    const upgrades = [];
+    const refined = [];
+    const main = '/equipment_types/main_hand',
+      two = '/equipment_types/two_hand';
+    const preferTwo = !!slots.get(two) && (style === 'smash' || !slots.get(main) || !!profile.equipment[two]);
+    const currentStyle = weaponStyle(profile.equipment, inventory.client);
+    for (const [slot, options] of slots) {
+      const current = profile.equipment[slot];
+      const own = options.find(
+        (o) => o.key === keyName(current?.hrid) && o.level === current.enhancementLevel,
+      );
+      let best = own?.score ?? 0;
+      let bestRefined;
+      const chain = [];
+      for (const item of options) {
+        if (item.cost > limit) break;
+        if (item.refined && item.score > (bestRefined?.score ?? own?.score ?? 0)) bestRefined = item;
+        if (item.score <= best) continue;
+        best = item.score;
+        chain.push(item);
+      }
+      if (bestRefined && (!style || currentStyle === style || slot === main || slot === two))
+        refined.push({ ...bestRefined, gain: bestRefined.score - (own?.score || 0) });
+      if (!chain.length || (preferTwo ? slot === main || slot === '/equipment_types/off_hand' : slot === two))
+        continue;
+      upgrades.push({ chain, score: own?.score || 0, cost: 0 });
+    }
+    const single = refined
+      .sort((a, b) => b.gain - a.gain)
+      .slice(0, 3)
+      .map((o) => [[o.key, o.level]]);
+    const packs = [];
+    // Build a ladder of mixed sets from cheap improvements up to the whole budget.
+    const ceilings = Number.isFinite(limit)
+      ? [0, 0.08, 0.2, 0.45, 0.7, 1].map((f) => f * limit)
+      : [0, Infinity];
+    let spent = 0;
+    for (const cap of ceilings) {
+      while (true) {
+        let next;
+        for (const slot of upgrades) {
+          for (const item of slot.chain) {
+            if (item.score <= slot.score) continue;
+            const extra = item.cost - slot.cost;
+            if (spent + extra > cap) break;
+            const value = (item.score - slot.score) / Math.max(1, extra);
+            if (!next || value > next.value) next = { slot, item, value, extra };
+          }
+        }
+        if (!next) break;
+        const { slot, item, extra } = next;
+        spent += extra;
+        slot.score = item.score;
+        slot.cost = item.cost;
+        slot.chosen = [item.key, item.level];
+      }
+      const pack = upgrades.map((s) => s.chosen).filter(Boolean);
+      if (pack.length) packs.push(pack);
+    }
+    return [...single, ...packs];
+  }
+
+  function barPatterns(profile, style, inventory) {
+    const saved = profile.player.abilities || [];
+    const current = saved.filter(Boolean).map((a) => keyName(a.hrid));
+    const recommended = combatSets[profile.key][1].split(' ');
+    const match = kitStyle(profile.key, inventory.client) === style;
+    const standard =
+      style === 'magic'
+        ? ['mystic_aura', 'elemental_affinity', 'precision', 'entangle', 'life_drain']
+        : style === 'ranged'
+          ? ['fierce_aura', 'frenzy', 'berserk', 'pestilent_shot', 'steady_shot']
+          : ['fierce_aura', 'berserk', 'frenzy', 'precision', style === 'stab' ? 'puncture' : 'maim'];
+    const patterns = new Set();
+    const add = (bar) => {
+      if (bar.length && new Set(bar).size === bar.length) patterns.add(bar.join(' '));
+    };
+    const hasSpecial = saved[0] && inventory.client.abilityDetailMap[saved[0].hrid]?.isSpecialAbility;
+    if (hasSpecial && current.length > 1) {
+      const [first, ...normal] = current;
+      add([first, ...normal.slice().reverse()]);
+      add(['invincible', ...normal.slice(0, -1), 'provoke']);
+    }
+    const seed = hasSpecial && current.length === 5 ? current : match ? recommended : standard;
+    const learned = [...inventory.learned.entries()]
+      .filter(([, level]) => level > 0)
+      .sort((a, b) => b[1] - a[1]);
+    let attacks = 0;
+    for (const [hrid] of learned) {
+      const key = keyName(hrid);
+      const ability = inventory.client.abilityDetailMap[hrid];
+      if (!ability || seed.includes(key)) continue;
+      if (ability.isSpecialAbility) {
+        if (key !== 'revive') add([key, ...seed.slice(1)]);
+      } else if (
+        attacks < 5 &&
+        ability.abilityEffects?.some(
+          (e) => !e.combatStyleHrid || e.combatStyleHrid === '/combat_styles/' + style,
+        )
+      ) {
+        add([...seed.slice(0, 4), key]);
+        attacks++;
+      }
+    }
+    // Keep a special in slot one and test priority changes separately from swaps.
+    for (const bar of [current, match ? recommended : standard]) {
+      if (bar.length !== 5) continue;
+      const [special, a, b, c, d] = bar;
+      add(bar);
+      add([special, b, a, c, d]);
+      add([special, d, a, b, c]);
+      add([special, a, b, d, c]);
+      add([special, a, b, c, 'quick_aid']);
+      add([special, a, b, c, 'precision']);
+      add(['invincible', a, b, c, 'provoke']);
+      add(['invincible', 'provoke', a, b, c]);
+      add(['invincible', a, b, c, d]);
+    }
+    if (style === 'ranged') {
+      for (const special of ['fierce_aura', 'invincible']) {
+        for (const last of ['steady_shot', 'provoke'])
+          add([special, 'frenzy', 'berserk', 'pestilent_shot', last]);
+      }
+      add(['invincible', 'provoke', 'frenzy', 'berserk', 'pestilent_shot']);
+    } else if (style === 'magic') {
+      add(['invincible', 'elemental_affinity', 'entangle', 'life_drain', 'provoke']);
+      add(['mystic_aura', 'quick_aid', 'elemental_affinity', 'entangle', 'life_drain']);
+      add(['mystic_aura', 'elemental_affinity', 'precision', 'smoke_burst', 'fireball']);
+    } else {
+      add(['invincible', 'spike_shell', 'berserk', 'shield_bash', 'provoke']);
+      add(['invincible', 'spike_shell', 'berserk', 'provoke', 'shield_bash']);
+      add(['fierce_aura', 'berserk', 'precision', 'frenzy', style === 'stab' ? 'puncture' : 'maim']);
+    }
+    return patterns;
+  }
+
+  function abilityCandidates(anchor, inventory, budget) {
+    const { profile } = anchor;
+    const style = weaponStyle(profile.equipment, inventory.client);
+    const equipment = (anchor.items || []).filter(
+      (i) => !inventory.client.itemDetailMap[i.hrid].abilityBookDetail,
+    );
+    const candidates = [];
+    const seen = new Set([JSON.stringify(profile.player.abilities)]);
+    for (const bar of barPatterns(profile, style, inventory)) {
+      for (const useLearned of [true, false]) {
+        const items = [...equipment];
+        const abilities = trialBar(inventory, bar, items, useLearned);
+        if (!abilities) continue;
+        const identity = JSON.stringify(abilities);
+        if (seen.has(identity)) continue;
+        seen.add(identity);
+        const cost = totalPrice(combinePurchases([], items));
+        if (budget != null && cost > budget) continue;
+        const player = { ...profile.player, abilities };
+        candidates.push({
+          profile: { ...profile, player },
+          items,
+          cost,
+          kit: true,
+          name: anchor.name || 'Ability order',
+        });
+      }
+    }
+    return candidates;
+  }
+
+  async function compareAbilities(job, row, anchor) {
+    if (job.screened.has(anchor.profile.equipment)) return;
+    job.screened.add(anchor.profile.equipment);
+    const candidates = abilityCandidates(anchor, job.inventory, job.budget);
+    const level = Math.min(320, anchor.level + 1);
+    const trials = Math.min(job.trials, 120);
+    for (const [i, option] of candidates.entries()) {
+      put('planProgress', nice(row.key) + ' · Ability bars · ' + (i + 1) + '/' + candidates.length);
+      const odds = await planChance(job, option.profile, level, trials);
+      option.screen = odds.p;
+      job.barTests++;
+    }
+    candidates.sort((a, b) => b.screen - a.screen || a.cost - b.cost);
+    const finalists = candidates.slice(0, 2);
+    const affordable = candidates.find((o) => o.cost <= (anchor.cost || 0));
+    if (affordable && !finalists.includes(affordable)) finalists.push(affordable);
+    for (const option of finalists) {
+      put('planProgress', nice(row.key) + ' · Checking ability winners');
+      await evaluateGear(job, row, option);
+    }
+  }
+
   let plannerJob = null;
   const planChannel = id + '-planner';
   const resultBox = ui('planResults');
   const money = (value) =>
     Number.isFinite(value) ? value.toLocaleString('en-US', { maximumFractionDigits: 0 }) : 'No price';
-  const levelText = (level) => (level < 20 ? '<20' : level === 320 ? '320+' : String(level));
   const counted = (n, noun) => money(n) + ' ' + noun + (n === 1 ? '' : 's');
   const signed = (value) => (value > 0 ? '+' : '') + Number(value.toFixed(2));
   for (const key of skipOrder) ui('planScope').add(new Option(nice(key), key));
@@ -1835,6 +2224,7 @@ tbody tr:hover {
       const tr = body.insertRow();
       for (const value of row) tr.insertCell().textContent = value;
     }
+    return body;
   }
   function clearPlanner(message = '') {
     plannerJob?.controller.abort();
@@ -1845,7 +2235,7 @@ tbody tr:hover {
     const gear = ui('planMode').value === 'gear';
     const unlimited = ui('planBudget').value === '';
     ui('planMoney').hidden = !gear;
-    ui('planReserve').disabled = unlimited;
+    ui('planBudgetLabel').hidden = !gear;
     ui('planStock').hidden = !gear || unlimited || ui('planScope').value !== 'all';
     put('planStart', gear ? (unlimited ? 'Compare upgrades' : 'Find upgrades') : 'Compare next levels');
     put(
@@ -1853,7 +2243,7 @@ tbody tr:hover {
       gear
         ? unlimited
           ? 'Independent upgrades at your target. No combined shopping list.'
-          : 'Millions of coins. Clear Budget to compare upgrades without a spending limit.'
+          : 'Budget in millions. Clear it to compare rooms independently.'
         : 'Rank each next level by the odds gained per 100 Labyrinth Tokens.',
     );
   }
@@ -1919,6 +2309,8 @@ tbody tr:hover {
     ];
     if (job.gear)
       lines.push(
+        counted(job.gearTests, 'gear test') + ' · ' + counted(job.barTests, 'ability bar test'),
+        counted(job.refinedTests, 'test') + ' with a refined purchase',
         inventory.timestamp
           ? 'Ask cache · ' + new Date(inventory.timestamp).toLocaleString()
           : 'Ask cache time unavailable',
@@ -2087,38 +2479,44 @@ tbody tr:hover {
       ]),
     );
   }
-  function showOption(parent, row, option, chosen) {
-    const delta = option.level - row.level;
-    const detail = planDetails(
-      parent,
-      (chosen ? '✓ ' : '') + option.name + ' · ' + levelText(option.level) + ' (' + signed(delta) + ')',
-    );
+  function showLoadout(parent, row, winner, client) {
+    const { profile, level, chance } = winner || row;
+    const title = winner ? winner.name : 'Current loadout';
+    planElement(parent, 'strong', title);
     planElement(
-      detail,
+      parent,
       'small',
-      money(option.cost) +
-        ' · ' +
-        row.profile.loadout +
-        (option.chance != null ? ' · ' + percent(option.chance) + ' at level ' + option.level : ''),
+      row.profile.loadout + (chance != null ? ' · ' + percent(chance) + ' at level ' + level : ''),
     );
-    showCart(detail, option.items);
-    if (option.kit) {
-      const { player } = option.profile;
-      planElement(
-        detail,
-        'small',
-        'Default triggers · ' +
-          player.abilities.map((a) => nice(keyName(a.hrid)) + ' ' + a.level).join(' → '),
-      );
+    if (profile.combat) {
+      const bar = profile.player.abilities.filter(Boolean).map((a) => nice(keyName(a.hrid)) + ' ' + a.level);
+      if (bar.length) planElement(parent, 'p', bar.join(' → '));
+      planElement(parent, 'small', winner?.kit ? 'Default triggers' : 'Current triggers');
     }
-    const items = Object.entries(option.profile.equipment)
-      .filter(([slot, item]) => item && row.profile.equipment[slot] !== item)
-      .map(([, item]) => nice(keyName(item.hrid)) + ' +' + item.enhancementLevel);
-    if (items.length) planElement(detail, 'small', 'Equip · ' + items.join(' · '));
-    if (option.check) {
-      const { level, before, after } = option.check;
+    const gear = planElement(parent, 'ul');
+    for (const [slot, item] of Object.entries(profile.equipment)) {
+      if (!item || (slot.endsWith('_tool') && slot !== '/equipment_types/' + profile.key + '_tool')) continue;
+      const current = row.profile.equipment[slot];
+      const name = client.itemDetailMap[item.hrid]?.name || nice(keyName(item.hrid));
+      const li = planElement(gear, 'li', name + (item.enhancementLevel ? ' +' + item.enhancementLevel : ''));
+      if (item.hrid !== current?.hrid || item.enhancementLevel !== current?.enhancementLevel)
+        li.className = 'changed';
+    }
+    if (!winner) return;
+    if (winner.items.length) {
       planElement(
-        detail,
+        parent,
+        'small',
+        Number.isFinite(winner.cost)
+          ? 'For this room · ' + money(winner.cost) + ' coins'
+          : 'Some prices unavailable',
+      );
+      showCart(parent, winner.items);
+    } else planElement(parent, 'small', 'Uses owned gear and abilities.');
+    if (winner.check) {
+      const { level, before, after } = winner.check;
+      planElement(
+        parent,
         'small',
         'Recheck at level ' +
           level +
@@ -2131,8 +2529,38 @@ tbody tr:hover {
           ' trials each)',
       );
     }
-    if (option.uncertain)
-      planElement(detail, 'small', 'Gain uncertain on recheck. Excluded from plan.').className = 'warn';
+  }
+
+  function showRecommendations(job, best) {
+    const selected = best ? new Set(best.choices) : null;
+    const winners = job.rows.map((row) => recommendedOption(row, selected));
+    if (job.rows.length > 1) planElement(resultBox, 'small', 'Select a room to see its recommended loadout.');
+    const summary = job.rows.map((row, i) => {
+      const level = winners[i]?.level ?? row.level;
+      return ['', levelText(row.level), levelText(level), signed(level - row.level)];
+    });
+    const body = planTable(resultBox, ['Room', 'Now', 'Plan', 'Gain'], summary);
+    body.className = 'recommendations';
+    [...body.rows].forEach((tr, i) => {
+      const row = job.rows[i];
+      const button = planElement(tr.cells[0], 'button', nice(row.key));
+      button.type = 'button';
+      const info = document.createElement('tr');
+      tr.after(info);
+      info.id = 'recommend-' + row.key;
+      info.className = 'loadout';
+      const cell = info.insertCell();
+      cell.colSpan = 4;
+      showLoadout(cell, row, winners[i], job.inventory.client);
+      if (winners[i]) tr.cells[3].className = 'changed';
+      button.setAttribute('aria-controls', info.id);
+      const expand = (open) => {
+        info.hidden = !open;
+        button.setAttribute('aria-expanded', String(open));
+      };
+      tr.onclick = () => expand(info.hidden);
+      expand(job.rows.length === 1);
+    });
   }
   function showGear(job, plan) {
     const best = plan?.best;
@@ -2159,11 +2587,7 @@ tbody tr:hover {
             job.shrouds +
             ' Expert shrouds',
         );
-      planElement(
-        resultBox,
-        'small',
-        money(job.budget - best.cost) + ' spendable left · ' + money(job.reserve) + ' reserved',
-      );
+      planElement(resultBox, 'small', money(job.budget - best.cost) + ' coins left in budget');
       if (best.cart.size) {
         const shopping = planDetails(resultBox, 'Shopping list · ' + counted(best.cart.size, 'item'));
         showCart(shopping, best.cart.values());
@@ -2178,12 +2602,7 @@ tbody tr:hover {
     } else {
       planElement(resultBox, 'strong', 'Independent upgrades · no budget');
     }
-    const summary = job.rows.map((row) => {
-      const winner = best ? row.options.find((o) => chosen.has(o)) : row.options.find((o) => !o.uncertain);
-      const level = Math.max(winner?.level || 0, row.level);
-      return [nice(row.key), levelText(row.level), levelText(level), signed(level - row.level)];
-    });
-    planTable(resultBox, ['Room', 'Now', 'Plan', 'Gain'], summary);
+    showRecommendations(job, best);
     if (job.unpriced)
       planElement(
         resultBox,
@@ -2192,29 +2611,12 @@ tbody tr:hover {
           (best ? ' skipped for missing prices.' : ' with incomplete prices.'),
       );
     if (job.over) planElement(resultBox, 'small', counted(job.over, 'option') + ' above the spending limit.');
-    planElement(
-      resultBox,
-      'small',
-      'Open a room for its loadout and alternatives. ✓ marks a selected upgrade.',
-    );
-    for (const row of job.rows) {
-      if (!row.options.length) continue;
-      const winner = row.options.find((o) => chosen.has(o));
-      const room = planDetails(
-        resultBox,
-        nice(row.key) + ' · ' + (winner ? '✓ ' + winner.name : row.profile.loadout),
-      );
+    if (best && job.unpriced && !ui('planEstimates').checked)
       planElement(
-        room,
+        resultBox,
         'small',
-        'Current · ' +
-          row.profile.loadout +
-          ' · level ' +
-          levelText(row.level) +
-          (row.chance != null ? ' · ' + percent(row.chance) : ''),
+        'Missing listings can limit upgrades. Enable market values to include estimates.',
       );
-      for (const option of row.options) showOption(room, row, option, chosen.has(option));
-    }
   }
 
   async function recheckCombatGain(job, row, option) {
@@ -2229,10 +2631,59 @@ tbody tr:hover {
       after.p - before.p <= 1.96 * Math.sqrt(variance(before) + variance(after));
   }
 
+  async function evaluateGear(job, row, option) {
+    if (row.level === 320) return;
+    const trials = Math.min(job.trials, 100);
+    if (row.profile.combat) {
+      const odds = await planChance(job, option.profile, row.level + 1, trials);
+      // Ignore clear misses in the first pass, keeping noisy near-target results.
+      const upper = odds.p + 2 * Math.sqrt(variance(odds)) + 3 / odds.n;
+      if (upper < job.target) return;
+    }
+    const cutoff = await planCutoff(job, option.profile, trials);
+    option.level = cutoff.level;
+    option.chance = cutoff.p;
+    if (option.level > row.level) row.options.push(option);
+  }
+
+  async function verifyRecommendations(job) {
+    // A failed recheck releases its share of the budget to other rooms.
+    while (true) {
+      job.controller.signal.throwIfAborted();
+      for (const row of job.rows) row.options.sort((a, b) => b.level - a.level || a.cost - b.cost);
+      const plan = job.budget == null ? null : choosePurchases(job.rows, job.budget, job.shrouds);
+      const chosen = plan ? new Set(plan.best.choices) : null;
+      let changed = false;
+      for (const row of job.rows) {
+        if (!row.profile.combat) continue;
+        const winner = recommendedOption(row, chosen);
+        if (!winner || winner.check) continue;
+        if (!job.screened.has(winner.profile.equipment)) {
+          await compareAbilities(job, row, winner);
+          changed = true;
+          continue;
+        }
+        put('planProgress', 'Verifying · ' + nice(row.key));
+        if (job.trials > 100) {
+          const result = await planCutoff(job, winner.profile, job.trials);
+          if (winner.level !== result.level) changed = true;
+          winner.level = result.level;
+          winner.chance = result.p;
+          if (winner.level <= row.level) continue;
+        }
+        await recheckCombatGain(job, row, winner);
+        if (winner.uncertain) changed = true;
+      }
+      if (!changed) return plan;
+    }
+  }
+
   async function compareGear(job) {
+    job.inventory.catalog = equipmentCatalog(job.inventory, job.budget);
+    job.inventory.byRole = new Map();
     const tasks = [];
     for (const row of job.rows) {
-      for (const option of gearCandidates(row.profile, job.inventory, job.rows.length === 1)) {
+      for (const option of gearCandidates(row.profile, job.inventory, job.rows.length === 1, job.budget)) {
         if (!Number.isFinite(option.cost)) {
           job.unpriced++;
           if (job.budget != null) continue;
@@ -2246,15 +2697,15 @@ tbody tr:hover {
     await baseline(job);
     for (const [i, { row, option }] of tasks.entries()) {
       put('planProgress', nice(row.key) + ' · ' + option.name + ' · ' + (i + 1) + '/' + tasks.length);
-      const cutoff = await planCutoff(job, option.profile, job.trials);
-      option.level = cutoff.level;
-      option.chance = cutoff.p;
-      if (row.profile.combat && option.level > row.level) await recheckCombatGain(job, row, option);
-      row.options.push(option);
+      await evaluateGear(job, row, option);
+      job.gearTests++;
+      if (option.items.some((i) => i.hrid.endsWith('_refined'))) job.refinedTests++;
       if (i % 10 === 0) await new Promise((resolve) => setTimeout(resolve, 0));
     }
-    for (const row of job.rows) row.options.sort((a, b) => b.level - a.level || a.cost - b.cost);
-    const plan = job.budget == null ? null : choosePurchases(job.rows, job.budget, job.shrouds);
+    for (const row of job.rows) {
+      if (row.profile.combat) await compareAbilities(job, row, row);
+    }
+    const plan = await verifyRecommendations(job);
     job.controller.signal.throwIfAborted();
     showGear(job, plan);
   }
@@ -2270,15 +2721,11 @@ tbody tr:hover {
     clearPlanner();
     const gear = ui('planMode').value === 'gear';
     const limited = gear && ui('planBudget').value !== '';
-    const reserve = limited ? Math.round(Number(ui('planReserve').value) * 1e6) : 0;
-    const budget = limited ? Math.floor(Number(ui('planBudget').value) * 1e6) - reserve : null;
-    if (budget != null && (!Number.isSafeInteger(budget) || budget < 0))
-      return clearPlanner('Keep must fit within your budget.');
+    const budget = limited ? Math.round(Number(ui('planBudget').value) * 1e6) : null;
     const job = {
       sim,
       gear,
       budget,
-      reserve,
       target: Number(ui('planTarget').value) / 100,
       character: sim.data.characterData.character?.id,
       controller: new AbortController(),
@@ -2287,6 +2734,10 @@ tbody tr:hover {
       shrouds: Number(ui('planShrouds').value || ui('planShrouds').placeholder),
       unpriced: 0,
       over: 0,
+      gearTests: 0,
+      screened: new WeakSet(),
+      barTests: 0,
+      refinedTests: 0,
       engines: new Set(),
       talismans: 0,
     };
@@ -2308,7 +2759,9 @@ tbody tr:hover {
         'planProgress',
         percent(job.target) +
           ' target · ' +
-          (job.rows.some((r) => r.profile.combat) ? job.trials + ' trials per combat test · ' : '') +
+          (job.rows.some((r) => r.profile.combat)
+            ? job.trials + (job.gear ? ' trials on finalists · ' : ' trials per combat test · ')
+            : '') +
           'Snapshot ' +
           new Date().toLocaleTimeString(),
       );
