@@ -18,7 +18,7 @@ Click **Pathfinder** to open the panel. Click again or press **Esc** while using
 - **Route** marks the next room in gold and the projected path to the exit in lavender. Select a challenge for its loadout and odds, or a treasure room (◇) or exit for its rewards.
 - **Treasure + exit** is the default. It suggests an already reachable side chest when the torch budget covers one extra entry after allowing for the exit path and estimated retries on known challenges. **Exit first** skips side trips. Both modes favor treasure along efficient routes.
 - **Beacons** are suggested on the live map when a route needs a shroud or a visible challenge has less than 70% success. The guide budgets a third of your remaining beacons per floor, rounded up.
-- **Simulation** lets you change combat trials, toggle map labels and recalculate after changing gear. Keep **Toolasha sim** selected for automatic estimates.
+- **Simulation** lets you change combat trials and toggle map labels. With **Toolasha sim** selected, returning to the map reuses matching odds. New rooms and changes to loadouts, levels or buffs refresh the affected estimates. **Recalculate** forces a fresh check of every visible room.
 - **Skips** has a **Calculate skips** button for suggested thresholds. On the game’s **Automation** tab, Pathfinder stays beside the settings as you scroll. Scroll within Pathfinder to see more results. On narrow screens, click Pathfinder again to close the drawer and reach the controls underneath. Pathfinder leaves your game settings alone.
 
 ## Plan upgrades
@@ -70,6 +70,8 @@ Each row shows the chance of clearing that exit from the start and average shrou
 The model samples all 20 room types evenly, interpolates odds between tested levels and treats rooms below your minimum as requiring a detour or shroud. It reveals neighbors as it moves, saves beacons for harder floors and can reroute after exhausting retries. Attempts, treasure rooms and exits use torches subject to preservation. A shroud can fail depending on tier and room level. The model assumes shrouds use no entry torch. Only exit tokens count toward the reward estimate. Treasure loot, other drops and run time are excluded. Actual maps, purchases and play choices can change the result.
 
 ## How the estimates work
+
+Pathfinder keeps only the latest floor’s visible room estimates in memory. Identical room types at the same level share one result. Switching tabs keeps those results for up to 15 minutes away from the map. Changing floors or reloading the page discards them. Nothing is written to browser storage.
 
 Pathfinder starts from all connected cleared rooms. It compares routes by shrouds needed and estimated entry cost. Known challenges use their per-try odds, and hidden rooms carry a floor-based estimate. Ties favor short paths through treasure, fewer unknown steps and more distinct tiles revealed before leaving. An L just inside the edges often reveals more than following the outer wall. The guide recalculates when rooms change.
 
