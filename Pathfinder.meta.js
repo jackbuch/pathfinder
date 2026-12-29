@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         MWI • Labyrinth exit guide
 // @namespace    local.mwi.exitguide
-// @version      1.7.3
+// @version      1.7.4
 // @description  Pathfinder uses Toolasha's Lab Sim to show room odds, suggest routes and skips, and compare gear and Labyrinth boosts.
 // @match        https://www.milkywayidle.com/*
 // @match        https://milkywayidle.com/*
