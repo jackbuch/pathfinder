@@ -17,7 +17,7 @@ Click **Pathfinder** to open the panel. Click again or press **Esc** while using
 - Each percentage estimates the chance of success on **one attempt**. Green starts at 70%, amber at 30%, and red means below 30%. An ellipsis means the estimate is pending. A dash means it’s unavailable.
 - **Route** marks the next room in gold and the projected path to the exit in lavender. Select a challenge for its loadout and odds, or a treasure room (◇) or exit for its rewards.
 - **Treasure + exit** is the default. It suggests an already reachable side chest when the torch budget covers one extra entry after allowing for the exit path and estimated retries on known challenges. **Exit first** skips side trips. Both modes favor treasure along efficient routes.
-- **Beacons** are suggested on the live map when a route needs a shroud or a visible challenge has less than 70% success. The guide budgets a third of your remaining beacons per floor, rounded up.
+- **When stuck**, check Route before using a shroud. If scouting could save supplies, cyan marks the suggested beacon center and blue shows which hidden rooms it would reveal. Gold marks the fallback shroud target if you skip scouting. After a reveal, wait for the new odds and follow the updated route. Rooms can still have dark backgrounds after a beacon reveals them.
 - **Simulation** lets you change combat trials and toggle map labels. With **Toolasha sim** selected, returning to the map reuses matching odds. New rooms and changes to loadouts, levels or buffs refresh the affected estimates. **Recalculate** forces a fresh check of every visible room.
 - **Skips** has a **Calculate skips** button for suggested thresholds. On the game’s **Automation** tab, Pathfinder stays beside the settings as you scroll. Scroll within Pathfinder to see more results. On narrow screens, click Pathfinder again to close the drawer and reach the controls underneath. Pathfinder leaves your game settings alone.
 
@@ -74,6 +74,16 @@ The model samples all 20 room types evenly, interpolates odds between tested lev
 Pathfinder keeps only the latest floor’s visible room estimates in memory. Identical room types at the same level share one result. Switching tabs keeps those results for up to 15 minutes away from the map. Changing floors or reloading the page discards them. Nothing is written to browser storage.
 
 Pathfinder starts from all connected cleared rooms. It compares routes by shrouds needed and estimated entry cost. Known challenges use their per-try odds, and hidden rooms carry a floor-based estimate. Ties favor short paths through treasure, fewer unknown steps and more distinct tiles revealed before leaving. An L just inside the edges often reveals more than following the outer wall. The guide recalculates when rooms change.
+
+### Choosing a beacon or shroud
+
+When the next step needs a shroud or has odds below 70%, Route compares alternatives that lead to the exit. It estimates the fraction of your torches and shrouds each route would use, including retries, torch preservation and shroud failures. For example, at 40% per attempt with three tries, a challenge takes an average of 1.96 attempts before success or the limit. The 21.6% chance of failing all three adds the estimated cost of a shroud. Basic and Advanced shrouds lose two percentage points of success per level above 50 and 100 respectively. Expert has no level cap.
+
+The [Labyrinth guide](https://milkywayidle.wiki.gg/wiki/Labyrinth) lists maximum reveals of 5, 9 and 13. Pathfinder models Basic as a cross, Advanced as a 3×3 square and Expert as a diamond extending two tiles from the center. The preview counts only hidden rooms inside the grid.
+
+Pathfinder tests hidden centers against the same 192 possible maps. It samples challenges from visible odds, adds one easy and one blocked example for small samples and accounts for remaining treasure. Each center exposes only its own footprint. Pathfinder ranks centers by the average supply savings from choosing a different first step. A small reveal at a fork can beat a large one beyond where the routes merge. It suggests saving the beacon if only one move is viable or expected savings fall below the cost of one room entry.
+
+The scouting percentage tells you how often the reveal changed the cheapest first move in those samples. The shroud percentage is the chance that one shroud works. These are estimates for the current decision. Hidden rooms can differ from the sample, and the later route can change. The Planner uses the same beacon shapes with a simpler scouting rule for full runs.
 
 Treasure and the exit each need one entry. The budget conservatively reserves a torch even for a shrouded step. If the route needs torch preservation, the displayed chance covers the listed entries assuming independent saves and no retries. It is separate from the chance of clearing the challenges. Shroud estimates use the room level and supply tier. Hidden rooms, failed attempts and failed shrouds can change the plan.
 
