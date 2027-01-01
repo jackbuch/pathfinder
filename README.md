@@ -22,6 +22,16 @@ Click **Pathfinder** to open the panel. Click again or press **Esc** while using
 - **Simulation** lets you change combat trials and toggle map labels. With **Toolasha sim** selected, returning to the map reuses matching odds. New rooms and changes to loadouts, levels or buffs refresh the affected estimates. **Recalculate** forces a fresh check of every visible room.
 - **Skips** has a **Calculate skips** button for suggested thresholds. On the game’s **Automation** tab, Pathfinder stays beside the settings as you scroll. Scroll within Pathfinder to see more results. On narrow screens, click Pathfinder again to close the drawer and reach the controls underneath. Pathfinder leaves your game settings alone.
 
+## Review one run
+
+Open **Log → Start log** from Automation before entering or from the map partway through a run. A red dot on Pathfinder indicates recording. **Export JSON** downloads the current observations, even during a run. Use **Stop log** to finish manually. Export before closing the game tab or starting a new log. **Clear** removes the saved log.
+
+Recording is optional and off by default. Pathfinder saves one log in the game tab’s session storage so it survives a same-tab reload. Other scripts on the game origin can access that storage. A local character identifier helps separate runs and is excluded from the download. If storage is unavailable, export before reloading. The log stops at 2,500 updates or 100 floors.
+
+With Toolasha connected, the log listens for Labyrinth updates even while the grid is closed. In map-only mode, keep the map open. Offline play, disconnections and switching to a different tab or device can leave gaps. The file includes observed room entries, clears, supplies, Lab upgrade levels, skip settings and any recorded skip calculation. Map odds and advice are available only when Pathfinder saw the map. A suggested beacon or shroud is not evidence that you used it. A shroud count drop and one matching clear in an update are marked as a possible shroud.
+
+No automatic upload. The export omits character names and IDs, chat, inventory and loadout names. Share the JSON yourself if you want a review. Keep a separate gear export for upgrade comparisons.
+
 ## Plan upgrades
 
 Open **Planner** and set **Success per try** to your minimum chance on one attempt, such as 30% or 40%. Pathfinder searches from level 20 and expands the search until the estimated odds fall below your target. Combat results vary with sampling. Increase trials under **Simulation** to check close calls.
@@ -72,7 +82,7 @@ The model samples all 20 room types evenly, interpolates odds between tested lev
 
 ## How the estimates work
 
-Pathfinder keeps only the latest floor’s visible room estimates in memory. Identical room types at the same level share one result. Switching tabs keeps those results for up to 15 minutes away from the map. Changing floors or reloading the page discards them. Nothing is written to browser storage.
+Pathfinder keeps only the latest floor’s visible room estimates in memory. Identical room types at the same level share one result. Switching tabs keeps those results for up to 15 minutes away from the map. Changing floors or reloading the page discards the estimate cache. The optional run log is stored separately.
 
 Pathfinder starts from all connected cleared rooms. It compares routes by shrouds needed and estimated entry cost. Known challenges use their per-try odds, and hidden rooms carry a floor-based estimate. Ties favor short paths through treasure, fewer unknown steps and more distinct tiles revealed before leaving. An L just inside the edges often reveals more than following the outer wall. The guide recalculates when rooms change.
 
