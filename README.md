@@ -92,6 +92,8 @@ Pathfinder starts from all connected cleared rooms. It compares routes by shroud
 
 ### Choosing a beacon or shroud
 
+You can shroud a visible room ahead of your connected path. Pathfinder counts it as cleared and shows the remaining gaps to the exit. It only recommends a next room reachable from the start. Previously cleared rooms cost no additional torches or shrouds and are omitted from the remaining step count. Your minimum odds still apply to the gaps.
+
 Route prefers paths with the fewest known shrouds. If a fully revealed route fits the torch budget at that minimum, Pathfinder can take it without scouting. Otherwise it compares affordable approaches by the first room’s success chance times the number of new neighbors, divided by the estimated entry cost of the path. This favors easy reveals while accounting for detours. Both clearing modes use the visible map, independently of the game’s automation settings.
 
 When a shroud is next, Pathfinder compares alternatives. It estimates the fraction of your torches and shrouds each route would use, including retries, torch preservation and shroud failures. For example, at 40% per attempt with three tries, a challenge takes an average of 1.96 attempts before success or the limit. The 21.6% chance of failing all three adds the estimated cost of a shroud. Basic and Advanced shrouds lose two percentage points of success per level above 50 and 100 respectively. Expert has no level cap.
