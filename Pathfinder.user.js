@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         MWI • Labyrinth exit guide
 // @namespace    local.mwi.exitguide
-// @version      1.8.0
+// @version      1.8.1
 // @description  Pathfinder uses Toolasha's Lab Sim to show room odds, suggest routes and skips, and compare gear and Labyrinth boosts.
 // @match        https://www.milkywayidle.com/*
 // @match        https://milkywayidle.com/*
@@ -20,7 +20,7 @@
   const plans = {"keys":["salamander","dryad","siren","mimic","frost_sniper","pyre_hunter","shadow_archer","cyclops","giant_mantis","giant_scorpion","milking","foraging","woodcutting","cheesesmithing","crafting","tailoring","cooking","brewing","alchemy","enhancing"],"monsters":["salamander","dryad","siren","mimic","frost_sniper","pyre_hunter","shadow_archer","cyclops","giant_mantis","giant_scorpion"],"cuts":[[234,248,250,298,247,247,254,278,309,281,213,212,234,222,254,213,202,204,203,201],[239,259,255,306,260,258,268,284,314,286,214,212,235,222,254,214,204,206,205,202]],"now":[[891818,893636,885455,847273,837273,840000,795455,798182,778182,749091,739091,720000,691818,683636,721818,678182,672727,630909,639091,590000,577667,557000,550000,539333,506333,465333,462000,444000,431667,395333,376333,366667,344000,340333,325667,294667,275333,275000,249333,242667,222667,213667,169667,157667,157333,127000,114333,103667,91000,78000,71000,60333,61333,56667,40667,39000,35667,27667,24000,23667,18667,15333,12667,12000,9000,9091,5455,11818,5455,5455,4545,2727,3636,1818,2727,0,1818,0,0,0,3125,3125,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[996875,1000000,993750,993750,993750,996875,990625,996875,990625,996875,990625,993750,981250,982727,980909,969091,970909,970909,963636,942727,938182,947273,930000,921818,900909,907273,877273,867273,866364,837273,812727,796364,794545,760000,728333,715667,665333,658667,642333,594667,570000,547333,504667,486667,458667,410333,366000,342000,322667,290000,269000,238000,231000,209000,162000,149667,130333,123000,105333,92333,74000,63000,60667,55667,42667,39000,23333,24333,19667,16667,7667,8333,10667,6667,2333,2667,4333,1000,1667,1818,0,909,3636,0,0,909,0,0,0,909,0,909,0,0,0,0,0,0,0,0],[996875,993750,996875,990625,993750,987500,984375,984375,975000,978125,987500,984375,981250,953125,968750,949091,951818,939091,930909,930000,915455,909091,904545,885455,860909,858182,829091,816364,815455,784545,744545,759091,753636,710000,704545,678182,663000,625667,621333,576667,556000,517333,502000,467000,464000,443667,422333,391333,357000,324333,326667,294000,259333,238667,202000,179000,154667,136667,115667,102667,90000,78333,59000,61000,52000,51333,38667,35333,24000,18000,20667,13000,11667,12000,10333,9333,6333,4333,4333,2667,1667,0,0,1818,909,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,996875,1000000,996875,993750,987500,987500,981250,996875,987500,981250,984375,975000,984375,984375,984375,978125,968750,962727,944545,912727,910000,880000,933636,931818,941818,877273,859091,801818,840000,856364,836364,867273,850000,835455,707273,721818,815455,747273,721667,634000,632333,628000,664667,553333,466333,499667,427000,460000,503333,458000,461333,427333,444667,284333],[1000000,1000000,1000000,1000000,996875,996875,990625,1000000,1000000,990625,987500,987500,990000,988182,975455,978182,976364,971818,963636,959091,950909,945455,936364,930000,916364,897273,900000,877273,853636,820909,818182,800909,769091,742333,714667,694000,678000,640667,611000,569667,552333,517000,477333,459000,421667,374667,357667,345667,295333,268000,241000,232000,197333,163000,159000,144333,129333,106333,91333,79333,77000,60333,53000,48667,35000,26000,24667,19000,14000,14667,8667,9000,7333,4667,4333,3667,3667,3000,909,3636,1818,909,0,909,0,0,909,0,0,0,0,0,0,0,0,0,0,0,0,0],[1000000,1000000,1000000,1000000,996875,1000000,1000000,1000000,993750,993750,993750,1000000,990909,983636,986364,983636,973636,972727,970909,963636,941818,943636,938182,916364,889091,897273,860909,857273,842727,826364,804545,798182,779091,723000,721333,673667,639667,620667,589000,550667,531000,507667,471667,446667,395667,365333,332333,306000,272333,261667,222000,196000,168667,154333,135333,115667,105333,74333,73000,62333,52667,44667,32667,34000,22667,17667,17333,11000,7333,6667,5000,5000,4333,5667,1667,2667,1667,1333,1818,1818,909,0,909,909,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,996875,1000000,1000000,1000000,1000000,996875,993750,993750,996875,990625,990625,989091,983636,983636,982727,968182,960000,968182,956364,942727,940909,930000,934545,912727,898182,896364,869091,866364,831818,814545,791818,755455,726333,707000,663000,645000,612333,581667,565333,540000,507667,470333,447667,414333,392000,345000,328000,294000,255000,255000,227000,207667,182667,150000,143667,125667,100333,103667,88000,63667,59000,50000,36000,32333,23667,22333,22000,19333,17333,8000,10667,4000,3000,3667,2667,2000,1333,909,0,0,909,1818,0,0,0,0,0,0,0,0,0,0],[993750,1000000,996875,993750,993750,993750,993750,1000000,990625,993750,993750,987500,996875,996875,996875,981250,984375,987500,984375,984375,971875,978125,959375,971875,962500,987500,971875,962500,946875,971875,953125,937500,928125,943750,943750,943750,934375,925000,928125,925000,875000,890625,862500,875455,858182,853636,840909,840000,823636,810000,798182,788182,779091,764545,722727,726364,703636,692727,710909,693636,644545,607273,584545,617273,571333,546667,521333,503333,505000,480667,458667,457667,415333,405000,375667,370000,365667,330333,296000,294667,260000,244667,246333,218000,214000,201667,191000,175667,155333,149000,139667,130667,122000,110667,105000,98667,86000,71000,67333,68000],[1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,996875,1000000,1000000,1000000,1000000,1000000,1000000,996875,1000000,1000000,1000000,1000000,996875,1000000,1000000,993750,996875,987500,993750,981250,1000000,990625,990625,984375,978125,978125,990625,971875,987500,965625,965625,975000,962500,965625,931250,934375,959375,931250,921875,934375,909375,906250,900000,912500,893750,881250,887500,853636,821818,825455,831818,806364,779091,790000,767273,760000,756364,722727,719091,711818,672727,653636,656364,626364,623636,580909,559091,574545,526667,514333,511667,493000,476333],[993750,996875,1000000,1000000,996875,987500,990625,1000000,993750,993750,993750,993750,993750,993750,987500,975000,971875,971875,987500,959375,978125,978125,953125,956250,962500,925000,962500,931250,950000,912500,925000,943750,921875,906250,912500,893750,890625,903125,881250,862500,846875,834375,815625,775000,796875,787500,822727,769091,756364,771818,751818,754545,744545,730000,719091,698182,680909,681818,645455,638182,629091,635455,611818,608182,560909,530909,543636,501333,505333,503000,464667,469333,440333,426667,410333,406000,379333,364667,352333,343333,324333,318000,308000,279333,268667,255667,242333,220667,235333,205333,194667,189000,185000,173333,151667,145000,146333,134333,107667,119667],[763789,741273,717542,692641,666631,639587,611602,582780,553243,523125,492574,461748,334208,305721,278031,251287,225631,201188,178070,156373,136173,117524,100461,84996,71122,58806,48000,38635,30627,12569,9353,6811,4843,3353,2253,1463,915,547,310,165,82,37,16,16,16,16,16,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[755825,732868,708709,683401,657010,629616,601316,572222,542460,412051,382233,352784,323870,295653,268287,241919,216685,192707,170091,148925,129278,111197,94709,79820,66511,54745,44467,19581,15030,11327,8365,6041,4256,2916,1937,1241,764,449,249,130,62,27,16,16,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[993415,991962,990231,988180,985760,982919,979598,975734,971260,966101,960182,953419,945729,937024,927217,916219,903943,836643,816916,795611,772718,748247,722228,694711,665771,635507,604043,571527,538130,504047,469493,434703,399923,365411,331432,298250,266122,164819,141274,119695,100145,82654,67212,53775,42264,32571,24561,18076,12946,8991,6029,3882,2385,1386,754,378,171,46,46,46,46,46,46,46,46,46,46,46,46,46,46,46,46,46,46,46,14,14,14,14,14,14,14,14,14,14,14,14,14,14,14,14,14,14,14,14,4,4,4,4],[916041,904936,892768,879493,865072,849473,832674,814659,795424,774975,753332,730525,706597,681607,655626,628737,601039,572643,414593,385980,357758,330070,303054,276840,251552,227300,204185,182294,161696,142448,124590,108142,93112,79488,67243,56338,46716,38313,31052,11155,8542,6438,4769,3466,2467,1717,1165,768,491,302,179,101,54,27,12,5,3,3,3,3,3,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[999988,999983,999976,999967,999955,999939,999917,999889,999852,999804,999138,998899,998600,998231,997777,997221,996544,995724,994737,993553,992143,990468,988492,986169,983454,980293,976632,972412,967568,962036,955745,948626,940605,931609,921566,910406,826795,807439,786723,764657,741264,716586,690679,663619,635496,606418,576512,545916,514788,483293,451610,419925,388430,357320,326787,297022,268204,240506,214083,189073,165596,143748,123599,57122,46749,37773,30101,23630,18251,13849,10306,7507,5340,3699,2488,1618,1013,606,345,185,92,42,25,25,25,25,25,25,25,5,5,5,5,5,5,5,5,5,5,5],[782476,761260,738867,596395,568616,540345,511709,482839,453876,424962,396243,367864,339967,312694,286177,260542,235905,212370,190029,168958,149219,130857,113900,53673,44870,37153,30452,24690,19788,15663,12235,9420,7142,5324,3897,2795,1962,1343,895,579,362,217,125,17,8,4,2,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[374857,347678,321058,295120,269981,245747,222516,200375,179398,159646,81396,69953,59663,50478,42345,35204,28989,23631,19055,15189,11958,9290,7115,5365,3978,2896,2067,1442,982,202,125,74,42,23,12,6,3,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[430382,402469,374857,347678,321058,295120,269981,245747,222516,200375,179398,159646,141165,123988,59663,50478,42345,35204,28989,23631,19055,15189,11958,9290,7115,5365,3978,2896,2067,1442,982,651,419,74,42,23,12,6,3,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[397307,369765,342680,316178,290381,265402,241347,218313,196383,175630,156111,79179,67953,57872,48887,40944,33980,27930,22722,18284,14542,11421,8850,6759,5081,3755,2724,1936,1346,912,186,114,67,38,20,10,5,2,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[329891,310972,292522,274575,257163,240312,224047,208389,193354,178957,165206,152109,139669,127886,116757,106275,96433,87218,78618,70617,63197,56339,50022,44224,38923,34095,29715,25758,22200,19016,16180,13669,11457,9521,7838,6385,5142,4087,3201,2465,1861,1374,987,686,457,360,360,360,360,360,360,360,360,360,360,360,360,360,360,360,360,360,360,360,360,360,360,360,360,360,360,360,360,360,360,360,360,360,360,360,360,360,360,360,360,360,360,360,360,360,360,360,360,360,360,360,360,360,360,360]],"max":[[952667,954000,931333,936000,913333,906000,896667,888667,892667,855333,835333,842667,817333,795333,784667,782667,753947,748158,723158,711579,683158,655263,647632,640000,606842,563158,570789,560263,518421,499474,486053,478684,468421,430000,414474,372368,384737,352368,326053,318421,305000,297895,262368,244737,242105,228947,210526,198947,192632,182632,165000,151053,150000,130789,100789,92895,91316,77632,70263,67368,58421,51053,46842,43421,35526,34000,26667,20000,28000,19333,21333,14667,6667,12000,10667,7333,8667,9333,2667,6000,4667,7333,2000,0,2500,2500,2500,2500,0,2500,0,0,0,0,0,0,0,0,0,0],[1000000,1000000,1000000,1000000,1000000,997500,997500,997500,995000,1000000,997500,990000,995000,995000,990000,985000,990000,985000,988000,988000,980667,983333,976000,972667,968667,964000,952000,947333,934000,937333,918667,912000,914667,893333,890000,864000,847105,835526,813947,812895,782632,769211,746053,721316,714737,674474,659737,631842,604474,586316,559737,525000,497895,473421,426053,406579,387105,352632,329211,316316,274474,257368,246579,217368,206579,185526,153158,147632,132895,120263,98421,102368,66053,55263,55789,47632,42368,32632,30789,27105,21842,17368,15526,12368,9474,3333,9333,4667,4000,2000,2000,3333,667,667,2000,667,0,0,667,0],[1000000,997500,1000000,1000000,997500,997500,992500,995000,995000,992500,985000,995000,992500,990000,987500,977500,980000,967500,969333,960000,956000,962667,952000,936667,912000,908000,908667,890667,882667,857333,854667,836667,827333,820667,780000,776667,755789,741842,720789,691053,662105,651053,622632,618421,600000,556053,538684,506316,484737,473421,457105,432105,393684,369737,332895,308158,295789,265000,261842,221053,223158,195526,184737,157632,149211,136579,122105,101053,96316,79737,74737,70000,65263,49474,49474,43158,36842,29211,26053,24211,19737,20789,17632,15263,12895,5333,5333,6667,4667,4667,2000,2000,1333,0,1333,0,0,0,0,0],[1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,997500,1000000,997500,997500,995000,1000000,1000000,995000,1000000,995000,997500,1000000,985000,990000,990000,972500,982500,992500,942500,965000,980000,970000,947500,950000,935000,922500,932500,935000,922500,865000,907500,888667,860667,825263,782368,816579,816316,785526,765789,748684,766842,736842,698158,701579,652105,625526,634474,583158,561579,527368,512105,505263,459737],[1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,997500,997500,997500,995000,997500,990000,994667,998000,996667,994000,990667,988000,986000,985333,972667,970000,966667,968000,965333,944667,950667,936000,906667,908667,892632,879211,862895,827895,810000,798421,773684,759474,720000,709474,668684,633158,607895,576316,560526,523947,491053,463421,438684,392632,373947,322895,298421,285000,250263,219737,204211,184737,157632,150000,119474,111053,87105,76579,71579,58421,45789,41053,36316,28684,25789,20000,17632,12632,10789,7895,6579,6053,4737,3333,667,1333,1333,0,1333,667,2667,667,667,0,0,0],[1000000,1000000,1000000,997500,1000000,1000000,1000000,1000000,1000000,1000000,997500,1000000,992500,1000000,1000000,997500,1000000,995000,992500,989333,991333,990667,988000,989333,975333,983333,972667,958667,958667,936667,947333,941333,938000,923333,926667,902667,888000,870263,855789,837632,814474,800263,786842,756316,737368,706053,672368,668421,641053,596579,547895,534211,502632,461316,425526,392368,376053,336842,303947,291316,276316,232895,212368,187368,156053,139474,126316,115526,102105,85263,75526,62105,47105,44737,42368,30000,27895,19737,19474,11842,13684,8421,8947,7368,7368,5263,6667,3333,1333,2667,2667,2000,0,0,667,667,0,0,667,0],[1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,997500,1000000,1000000,995000,997333,996667,996000,994667,995333,990667,992000,985333,988667,973333,976667,974667,972667,958667,960667,942667,929333,931333,905789,902895,886842,865526,851579,845526,809474,790789,774211,744474,703421,689211,657105,627895,598421,570526,520526,477895,446053,421316,403158,349474,327895,306842,285526,248947,216053,191053,180000,157105,141316,114737,109474,96579,76053,67105,56053,48684,38421,29737,25263,22368,18421,15789,12368,9211,7632,6579,2895,3333,3333,2000,2667,0],[1000000,992500,1000000,1000000,1000000,995000,987500,995000,997500,1000000,1000000,1000000,997500,990000,990000,987500,995000,995000,985000,985000,985000,990000,985000,970000,990000,980000,982500,975000,977500,970000,957500,957500,955000,947500,935000,927500,920000,957500,930000,930000,897500,925000,895000,895000,885000,902500,880000,851333,871333,834000,852000,819333,806667,793333,765333,759333,774000,726000,731333,718000,720000,692000,665333,637333,632667,624211,616316,588684,579211,572895,558421,529211,508684,492105,485263,465789,445526,427632,405526,392632,379211,376842,354474,328947,315789,299737,284211,278947,246053,228684,229474,216579,194737,177895,160000,149737,148421,134737,122105,124474],[1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,1000000,997500,1000000,1000000,1000000,1000000,1000000,1000000,997500,1000000,997500,997500,997500,1000000,995000,1000000,992500,992500,995000,990000,995000,995000,982500,987500,987500,985000,987500,982500,980000,965000,972500,977500,952500,947500,962500,955000,962500,917500,922500,912500,905000,907500,915000,855000,867500,883333,882667,853947,836053,833158,828947,811579,798684,782632,767105,746316,724474,731842,707105,707105,662368,660789,649737,629474,606316,599211,573947],[997500,992500,1000000,987500,995000,987500,997500,997500,990000,990000,992500,990000,985000,990000,985000,985000,985000,987500,975000,955000,970000,972500,970000,975000,957500,960000,960000,950000,940000,940000,927500,940000,907500,932500,925000,930000,940000,900000,882500,865000,877500,867500,840000,857500,832500,840000,825000,827333,801333,778667,773333,767333,775333,754667,731333,716667,716667,703333,690667,676000,676667,630000,640667,633333,646000,594474,604211,576579,554211,545263,525000,519474,499737,486316,485526,470789,441316,418158,405526,398421,385000,370000,345000,346316,334737,319737,301316,290526,281579,273421,241053,238947,228947,211579,209474,194737,173421,187105,162368,151053],[799286,778353,756083,732498,707637,681555,654321,626027,596777,566694,535918,504603,374559,344315,314680,285831,257937,231156,205633,181497,158858,137804,118400,100687,84682,70376,57736,46708,37213,15730,11763,8608,6151,4279,2889,1885,1183,710,405,217,108,49,21,21,21,21,21,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[755825,732868,708709,683401,657010,629616,601316,572222,542460,412051,382233,352784,323870,295653,268287,241919,216685,192707,170091,148925,129278,111197,94709,79820,66511,54745,44467,19581,15030,11327,8365,6041,4256,2916,1937,1241,764,449,249,130,62,27,16,16,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[995369,994284,992976,991409,989539,987320,984697,981613,978004,973798,968922,963295,956831,949441,941032,931510,920780,861587,843589,823971,802699,779755,755142,728883,701025,671643,640835,608728,575478,541266,506301,470813,435054,399294,363813,328898,294837,186981,161068,137146,115320,95654,78173,62857,49649,38453,29140,21552,15511,10825,7293,4719,2913,1701,929,468,213,59,59,59,59,59,59,59,59,59,59,59,59,59,59,59,59,59,59,59,18,18,18,18,18,18,18,18,18,18,18,18,18,18,18,18,18,18,18,18,6,6,6,6],[916041,904936,892768,879493,865072,849473,832674,814659,795424,774975,753332,730525,706597,681607,655626,628737,601039,572643,414593,385980,357758,330070,303054,276840,251552,227300,204185,182294,161696,142448,124590,108142,93112,79488,67243,56338,46716,38313,31052,11155,8542,6438,4769,3466,2467,1717,1165,768,491,302,179,101,54,27,12,5,3,3,3,3,3,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[999988,999983,999976,999967,999955,999939,999917,999889,999852,999804,999138,998899,998600,998231,997777,997221,996544,995724,994737,993553,992143,990468,988492,986169,983454,980293,976632,972412,967568,962036,955745,948626,940605,931609,921566,910406,826795,807439,786723,764657,741264,716586,690679,663619,635496,606418,576512,545916,514788,483293,451610,419925,388430,357320,326787,297022,268204,240506,214083,189073,165596,143748,123599,57122,46749,37773,30101,23630,18251,13849,10306,7507,5340,3699,2488,1618,1013,606,345,185,92,42,25,25,25,25,25,25,25,5,5,5,5,5,5,5,5,5,5,5],[818771,799326,778596,645437,618132,590081,561401,532222,502682,472930,443118,413403,383944,354901,326429,298679,271795,245911,221148,197615,175402,154586,135222,66111,55540,46211,38058,31003,24963,19851,15575,12045,9171,6865,5045,3634,2560,1759,1177,763,478,288,166,24,12,5,2,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[422886,394187,365837,337981,310758,284300,258733,234172,210721,188469,99862,86261,73942,62871,53002,44279,36637,30006,24309,19466,15394,12012,9239,6996,5209,3807,2727,1910,1306,279,173,103,59,32,16,8,4,1,1,1,1,1,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[480755,451791,422886,394187,365837,337981,310758,284300,258733,234172,210721,188469,167492,147851,73942,62871,53002,44279,36637,30006,24309,19466,15394,12012,9239,6996,5209,3807,2727,1910,1306,868,560,103,59,32,16,8,4,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[446406,417528,388883,360614,332866,305775,279474,254085,229723,206488,184468,97234,83873,71790,60946,51294,42778,35330,28878,23346,18652,14715,11453,8784,6631,4921,3584,2557,1783,1213,256,157,93,53,28,14,7,3,1,1,1,1,1,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[343217,323724,304689,286148,268137,250688,233827,217578,201961,186992,172685,159046,146083,133795,122182,111239,100958,91328,82336,73967,66203,59025,52411,46340,40788,35730,31140,26994,23266,19928,16956,14324,12005,9976,8212,6690,5387,4281,3353,2581,1949,1438,1033,718,479,377,377,377,377,377,377,377,377,377,377,377,377,377,377,377,377,377,377,377,377,377,377,377,377,377,377,377,377,377,377,377,377,377,377,377,377,377,377,377,377,377,377,377,377,377,377,377,377,377,377,377,377,377,377,377]]};
   const id = 'mwi-local-exit-guide';
   if (document.getElementById(id)) return;
-  const guideVersion = '1.8.0';
+  const guideVersion = '1.8.1';
 
   const gridSelector = '[class*="LabyrinthPanel_roomGrid"]';
   const tabSelector = '[class*="LabyrinthPanel_labyrinthTab"]';
@@ -291,15 +291,18 @@
     lastGrid = null,
     selected = -1;
   function supplies(tab) {
-    const values = {};
+    const stock = {};
+    const controls = {};
     for (const item of tab.querySelectorAll(
       '[class*="LabyrinthPanel_suppliesGrid"] [class*="Item_item__"]',
     )) {
       const match = icon(item.querySelector('use')).match(/#(basic|advanced|expert)_(torch|shroud|beacon)$/);
       const value = item.querySelector('[class*="Item_count"]')?.textContent.trim();
-      if (match && /^\d+$/.test(value)) values[match[2]] = { tier: match[1], count: Number(value) };
+      if (!match || !/^\d+$/.test(value)) continue;
+      stock[match[2]] = { tier: match[1], count: Number(value) };
+      controls[match[2]] = item.closest('[class*="LabyrinthPanel_supplyWithButton"]') || item;
     }
-    return values;
+    return { stock, controls };
   }
   function liveOdds(node, level, key) {
     const badge = node.querySelector('.mwi-lab-clear-rate-badge');
@@ -406,7 +409,8 @@
     const remaining = counter && Number(counter[2]) === total ? Number(counter[1]) : null;
     const known = remaining != null && remaining >= visible && remaining <= total;
     const treasure = { visible, hidden: (known ? remaining : total) - visible, known };
-    return { nodes, board: { n, floor, stock: supplies(tab), cells, treasure } };
+    const { stock, controls } = supplies(tab);
+    return { nodes, controls, board: { n, floor, stock, cells, treasure } };
   }
   function shroudChance(tier, level) {
     const cap = { basic: 50, advanced: 100, expert: Infinity }[tier];
@@ -548,7 +552,7 @@
 
   // Compare the fractions of each supply spent. After the retry limit,
   // a failed room needs a shroud. Running out costs one additional full stock.
-  function supplyModel(board, costs, min) {
+  function supplyPrices(board, costs, min) {
     const { cells, floor, stock, treasure } = board;
     const torch = ({ basic: 1, advanced: 0.9, expert: 0.8 }[stock.torch.tier] ?? 1) / stock.torch.count;
     const count = stock.shroud?.count || 0;
@@ -580,21 +584,43 @@
         : Math.round(((treasure?.hidden ?? 0) * fog.length) / (cells.length - 2)),
     );
     const unknown = mean + ((torch - mean) * chests) / Math.max(1, fog.length);
-    const price = cells.map((cell, i) => {
+    return cells.map((cell, i) => {
       if (costs[i]?.shroud) return bypass(cell.level);
       if (costs[i]?.unknown) return unknown;
       return cell.kind === 'room' ? attempt(cell.p, cell.level) : torch;
     });
-    return { price, torch, mean, samples, fog, chests };
   }
 
-  // Value of information: compare the same routes and same hidden maps for
-  // each center. Only rooms within the footprint can influence the decision.
-  function bestBeacon(board, routes, model) {
-    const { n, stock } = board;
-    const { fog, chests, mean, torch, samples } = model;
-    if (!stock.beacon?.count || routes.length < 2 || !fog.length) return null;
-    // Visit shared continuations once per sample, working back from the exit.
+  // Prefer affordable approaches that uncover useful fog before committing a supply.
+  // A new room only becomes visible on success. Compare reveals per attempt,
+  // discounting long detours by their projected entry cost.
+  function explorationPaths(board, paths, costs, adj) {
+    const { cells, stock } = board;
+    const best = paths[0];
+    if (!stock.torch || !best.unknown || cells[best.i].kind !== 'room') return paths;
+    let score = 0;
+    const candidates = [];
+    for (const path of paths) {
+      const { i, shrouds, cost } = path;
+      if (shrouds !== best.shrouds || cost > stock.torch.count * 1000) continue;
+      if (!costs[best.i].shroud && path.chests < best.chests) continue;
+      if (costs[i].shroud || cells[i].kind !== 'room' || !cells[i].p) continue;
+      const opens = adj[i].filter((j) => cells[j].kind === 'fog').length;
+      const value = (cells[i].p * opens) / cost;
+      if (value > score) {
+        score = value;
+        candidates.length = 0;
+      }
+      if (value && value === score) candidates.push(path);
+    }
+    return candidates.length ? candidates : paths;
+  }
+
+  // Count the best-covered continuations without enumerating every path.
+  // A reveal that verifies the current route is just as useful as a reroute.
+  function bestBeacon(board, routes) {
+    const { n, stock, cells } = board;
+    if (!stock.beacon?.count || routes.length < 2 || routes.some((r) => !r.unknown)) return null;
     const order = new Set();
     function visit(node) {
       if (order.has(node)) return;
@@ -602,90 +628,78 @@
       order.add(node);
     }
     routes.forEach(visit);
-    const trials = 192;
-    const draws = Array.from({ length: trials }, (_, k) => {
-      let left = chests;
-      const prices = new Float64Array(n * n);
-      for (let j = 0; j < fog.length; j++) {
-        const seed = (k * n * n + j) * 2;
-        if (runRandom(seed + 1) < left / (fog.length - j)) {
-          prices[fog[j]] = 0;
-          left--;
-        } else prices[fog[j]] = samples[Math.floor(runRandom(seed + 2) * samples.length)];
-      }
-      return prices;
-    });
-    let best = null;
     const nodes = [...order];
-    const onRoute = new Set(nodes.map((node) => node.i));
-    const visiblePrice = Float64Array.from(model.price);
-    for (const i of fog) visiblePrice[i] = 0;
-    for (const center of fog) {
-      const covered = beaconArea(n, center, stock.beacon.tier).filter((i) => board.cells[i].kind === 'fog');
-      if (!covered.some((i) => onRoute.has(i))) continue;
-      let gain = 0,
-        changes = 0;
-      for (const prices of draws) {
-        let remaining = chests;
-        for (const i of covered) {
-          visiblePrice[i] = prices[i] || torch;
-          if (!prices[i]) remaining--;
+    const useful = new Set(nodes.filter((node) => cells[node.i].kind === 'fog').map((node) => node.i));
+    let best = null;
+    for (const center of cells.keys()) {
+      if (cells[center].kind !== 'fog') continue;
+      const covered = beaconArea(n, center, stock.beacon.tier).filter((i) => cells[i].kind === 'fog');
+      const seen = new Set(covered.filter((i) => useful.has(i)));
+      if (!seen.size) continue;
+      for (const node of nodes) {
+        let left = node.tails.length ? Infinity : 0;
+        let count = node.tails.length ? 0 : 1;
+        for (const tail of node.tails) {
+          if (tail.left < left) {
+            left = tail.left;
+            count = tail.count;
+          } else if (tail.left === left) count += tail.count;
         }
-        const unseen = mean + ((torch - mean) * remaining) / Math.max(1, fog.length - covered.length);
-        for (const node of nodes) {
-          let next = node.tails.length ? node.tails[0].value : 0;
-          for (let t = 1; t < node.tails.length; t++) {
-            const value = node.tails[t].value;
-            if (value < next) next = value;
-          }
-          node.value = next + (visiblePrice[node.i] || unseen);
-        }
-        let cheapest = routes[0].value;
-        for (const route of routes) if (route.value < cheapest) cheapest = route.value;
-        const saving = routes[0].value - cheapest;
-        if (saving > 1e-9) {
-          gain += saving;
-          changes++;
-        }
+        node.left = left + Number(useful.has(node.i) && !seen.has(node.i));
+        node.count = count;
       }
-      for (const i of covered) visiblePrice[i] = 0;
-      if (
-        changes &&
-        (!best || gain > best.gain || (gain === best.gain && covered.length > best.covered.length))
-      )
-        best = { center, covered, gain, change: changes / trials };
+      const left = Math.min(...routes.map((r) => r.left));
+      const nearest = routes.filter((r) => r.left === left);
+      const length = Math.min(...nearest.map((r) => r.length));
+      const options = nearest.filter((r) => r.length === length);
+      const paths = options.reduce((sum, r) => sum + r.count, 0);
+      const candidate = {
+        center,
+        covered,
+        left,
+        length,
+        paths,
+        approaches: options.length,
+        useful: seen.size,
+      };
+      if (!best || compareBeacons(candidate, best) < 0) best = candidate;
     }
-    // Keep the beacon when the estimated savings are smaller than one entry.
-    if (!best || best.gain < torch * trials) return null;
-    best.gain /= trials;
     return best;
   }
 
-  function compareSupplies(board, adj, frontier, costs, min, stuck) {
-    const model = supplyModel(board, costs, min);
+  function compareBeacons(a, b) {
+    return (
+      a.left - b.left ||
+      a.length - b.length ||
+      b.paths - a.paths ||
+      b.approaches - a.approaches ||
+      b.useful - a.useful ||
+      b.covered.length - a.covered.length
+    );
+  }
+
+  function compareSupplies(board, adj, frontier, costs, min) {
+    const prices = supplyPrices(board, costs, min);
     // Express fractions in thousandths before exitPaths rounds step costs.
     const weighted = costs.map((step, i) => {
       if (!step || (step.unknown && board.cells[i].kind !== 'fog')) return null;
-      return { ...step, cost: model.price[i] * 1000 };
+      return { ...step, cost: prices[i] * 1000 };
     });
     const exits = exitPaths(board, adj, frontier, weighted, board.stock.torch.count);
     const routes = [];
     const seen = new Set();
     for (const entry of exits) {
       const i = entry.i;
-      if (seen.has(i) || !!costs[i].shroud !== stuck || costs[i].unknown) continue;
-      if (!stuck && entry.shrouds > exits[0].shrouds) continue;
+      if (seen.has(i) || !costs[i].shroud || entry.shrouds !== exits[0].shrouds) continue;
       if (!torchChance(board.stock.torch, entry.length)) continue;
       seen.add(i);
       routes.push(entry);
     }
     if (!routes.length) return null;
-    routes.sort((a, b) => a.cost - b.cost || compareRoutes(a, b));
     const tied = routes.filter((entry) => compareRoutes(entry, routes[0]) === 0);
     const choice = bestCoverage(tied, adj, board.cells);
     const entry = routes.find((e) => e.i === choice.path[0]);
-    const scout = bestBeacon(board, [entry, ...routes.filter((e) => e !== entry)], model);
-    return { entry, ...choice, scout };
+    return { entry, ...choice, scout: bestBeacon(board, routes) };
   }
 
   function route(board) {
@@ -708,9 +722,17 @@
     if (cleared.has(cells.length - 1)) return stop('Exit cleared.');
     if (torches === 0) return stop('No torches remaining.');
     const costs = roomCosts(board, min);
-    const paths = exitPaths(board, adj, frontier, costs, torches ?? cells.length);
+    let paths = exitPaths(board, adj, frontier, costs, torches ?? cells.length);
     if (!paths.length)
       return stop('No route with these shrouds. Save the beacon. Check minimum odds and avoided rooms.');
+    // Do not spend a beacon on a speculative shortcut when a revealed route
+    // can already reach the exit with the same minimum number of shrouds.
+    if (paths[0].unknown && adj[cells.length - 1].some((i) => costs[i] && !costs[i].unknown)) {
+      const visible = costs.map((step) => (step?.unknown ? null : step));
+      const known = exitPaths(board, adj, frontier, visible, torches ?? cells.length);
+      if (known[0]?.shrouds === paths[0].shrouds && known[0].cost <= torches * 1000) paths = known;
+    }
+    paths = explorationPaths(board, paths, costs, adj);
     let entry = paths[0];
     let funding = torchChance(stock.torch, entry.length);
     if (funding === 0) return stop('Too few torches to reach the exit.');
@@ -736,12 +758,11 @@
             '. Select a tile for details.'
         : '';
     let scout;
-    const risk = costs[first]?.shroud || cells[first].p < 0.7;
     const pending = cells.some((cell) => cell.pending);
     if (!hold && costs[first]?.shroud && pending)
       hold = 'Simulating revealed rooms before choosing a shroud…';
-    if (!hold && stock.torch && cells[first].kind === 'room' && risk && !pending) {
-      const choice = compareSupplies(board, adj, frontier, costs, min, !!costs[first].shroud);
+    if (!hold && stock.torch && costs[first]?.shroud && entry.unknown) {
+      const choice = compareSupplies(board, adj, frontier, costs, min);
       if (choice) {
         ({ entry, path, reveals, scout } = choice);
         first = path[0];
@@ -776,6 +797,14 @@
       return costs[first]?.shroud
         ? 'Save the beacon. Scouting has little value for this choice.'
         : 'Save beacons for harder routes.';
+    const coverage = scout.left
+      ? scout.left + ' hidden on the best approach after scouting.'
+      : 'Covers ' +
+        scout.paths +
+        ' possible ' +
+        scout.length +
+        '-step ' +
+        (scout.paths === 1 ? 'route.' : 'routes.');
     return (
       nice(board.stock.beacon.tier) +
       ' beacon · ' +
@@ -784,9 +813,8 @@
       scout.covered.length +
       ' new ' +
       (scout.covered.length === 1 ? 'tile' : 'tiles') +
-      '. Scouting changed the best move in ' +
-      percent(scout.change) +
-      ' of samples.'
+      '. ' +
+      coverage
     );
   }
   const host = document.createElement('aside');
@@ -1408,9 +1436,9 @@ tbody tr:hover {
         <div id="note"></div>
         <details><summary>How to read the map</summary>
           <p>A1 is at the top left. Gold marks the next room. Lavender shows the projected exit path. Select a tile for details or rewards.</p>
-          <p>Map outlines also work when Pathfinder is closed. Cyan marks the beacon center and gold marks the suggested shroud. If you see both, scout first or use the gold room if you skip scouting. Path adds a lavender outline to the projected route.</p>
+          <p>Map outlines also work when Pathfinder is closed. The outlined supply is the next action. Cyan marks a beacon and gold a shroud. If both colors appear on the map, scout first. The gold room is the fallback. Path adds a lavender outline to the projected route.</p>
           <p>When stuck, use the cyan beacon center to scout the blue tiles, then check the new route. Gold marks the fallback if you skip scouting. Pathfinder models a 5-tile cross for Basic, a 3×3 square for Advanced and a 13-tile diamond for Expert. Edges and known rooms reduce the count.</p>
-          <p>Pathfinder compares routes to the exit using retries, shroud failures and supplies left. It samples 192 possible maps using visible odds and remaining treasure. It saves the beacon if the average benefit is worth less than one room entry. The beacon percentage counts how often scouting changed the cheapest first move. The shroud percentage is the chance that one shroud works.</p>
+          <p>With enough torches, Pathfinder favors easy rooms that uncover more tiles on approaches to the exit. Before a shroud, it looks for a beacon that reveals complete routes needing the fewest known shrouds. Coverage counts possible routes, even if they overlap. Check the revealed odds before using a shroud. The shroud percentage is the chance that one shroud works.</p>
           <p>Treasure + exit suggests a reachable side chest when torches look sufficient. Exit first skips these detours. Both favor fewer shrouds and lower entry costs, then treasure and new reveals on ties.</p>
           <p>Budget one torch per step, including the exit and conservatively counting shrouded rooms. When short, the torch estimate assumes no retries and independent saves of 0%, 10% or 20% for Basic, Advanced or Expert. Recheck after each reveal.</p>
           <p>✓ cleared · ◇ treasure · ? hidden · … pending · × avoided</p>
@@ -4644,11 +4672,14 @@ tbody tr:hover {
   ${gridSelector} [data-pathfinder-outline="path"] {
     outline:2px solid #98a7e9; outline-offset:-2px;
   }
-  ${gridSelector} [data-pathfinder-outline="beacon"] {
+  :is(${gridSelector}, [class*="LabyrinthPanel_suppliesGrid"]) [data-pathfinder-outline="beacon"] {
     outline:3px solid #69e2ff; outline-offset:-2px;
   }
-  ${gridSelector} [data-pathfinder-outline="shroud"] {
+  :is(${gridSelector}, [class*="LabyrinthPanel_suppliesGrid"]) [data-pathfinder-outline="shroud"] {
     outline:3px solid #fbb54b; outline-offset:-2px;
+  }
+  [class*="LabyrinthPanel_suppliesGrid"] [data-pathfinder-outline] {
+    outline-width:2px; outline-offset:0; border-radius:4px;
   }
   :where(${gridSelector} [data-room-x][data-room-y], ${gridSelector} [class*="LabyrinthPanel_roomCell"]):where(:has(> .mwi-exit-guide-odds)) {
     position:relative;
@@ -4684,13 +4715,16 @@ tbody tr:hover {
   function updateRoomOutlines() {
     const next = new Map();
     if (lastView && !lastView.route.hold) {
-      const { nodes, route: r } = lastView;
+      const { nodes, controls, route: r } = lastView;
       if (ui('pathOutline').checked) {
         for (const i of r.path) next.set(nodes[i], 'path');
       }
       if (ui('targetOutline').checked) {
-        if (r.costs[r.first].shroud) next.set(nodes[r.first], 'shroud');
+        const shroud = r.costs[r.first].shroud;
+        if (shroud) next.set(nodes[r.first], 'shroud');
         if (r.scout) next.set(nodes[r.scout.center], 'beacon');
+        const supply = r.scout ? 'beacon' : shroud ? 'shroud' : null;
+        if (supply && controls[supply]) next.set(controls[supply], supply);
       }
     }
     for (const node of outlinedRooms.keys()) {
@@ -4782,15 +4816,19 @@ tbody tr:hover {
     function schedule() {
       if (!timer) timer = setTimeout(flush, 600);
     }
-    function settings() {
-      const data = character();
-      const info = data?.characterInfo || {};
-      const lab = window.Toolasha?.Combat?.labyrinthClearRate;
+    function boostLevels() {
+      const info = character()?.characterInfo || {};
       const levels = {};
       const keys = labBoosts
         .map((b) => b.key)
         .concat(['Torch', 'Shroud', 'Beacon', 'Automation'].map((k) => 'labyrinth' + k + 'Level'));
       for (const k of keys) if (count(info[k]) != null) levels[k] = info[k];
+      return levels;
+    }
+    function settings() {
+      const data = character();
+      const levels = boostLevels();
+      const lab = window.Toolasha?.Combat?.labyrinthClearRate;
       const skip = {};
       const assigned = [];
       for (const key of plans.keys) {
@@ -4930,17 +4968,26 @@ tbody tr:hover {
       if (!f) return;
       const changes = [];
       const supplies = {};
+      const event = { via };
+      const previous = log.observedLevels ?? log.entrySettings?.levels ?? {};
+      for (const [key, value] of Object.entries(boostLevels())) {
+        if (previous[key] !== value) (event.levels ??= {})[key] = value;
+      }
+      if (event.levels) log.observedLevels = { ...previous, ...event.levels };
       for (const item of items) {
         const val = stock[item];
         if (val?.tier) log.tiers[item] = val.tier;
         const amount = count(val?.count);
         if (amount == null || amount === f.stock[item]) continue;
+        if (f.stock[item] == null) (f.firstStock ??= {})[item] = amount;
         supplies[item] = f.stock[item] = amount;
       }
       for (const [at, info] of rooms) {
         const prev = f.rooms[at] || {};
         const next = { ...prev };
         for (const [key, value] of Object.entries(info)) if (value != null) next[key] = value;
+        // Cleared challenges can arrive with recommendedLevel reset to zero.
+        if (!next.level && prev.level) next.level = prev.level;
         if (next.entries != null) {
           next.entries = Math.max(prev.entries || 0, next.entries);
           next.initial = prev.initial ?? (f.receivedCounts ? 0 : next.entries);
@@ -4949,9 +4996,11 @@ tbody tr:hover {
         if (JSON.stringify(prev) === JSON.stringify(next)) continue;
         f.rooms[at] = next;
         changes.push({ at, ...next });
+        if (next.cleared && next.kind === 'exit' && !f.exit) {
+          f.exit = { seconds: elapsed(), stock: { ...f.stock } };
+        }
       }
       if (via === 'update' || via === 'map') f.receivedCounts = true;
-      const event = { via };
       if (via === 'update' && supplies.shroud != null && f.lastShrouds > supplies.shroud) {
         const cleared = changes.filter((c) => c.cleared && c.key);
         if (cleared.length === 1) event.possibleShroud = cleared[0].at;
@@ -5009,7 +5058,8 @@ tbody tr:hover {
         }
         rooms.push([coord(i, n), info]);
       }
-      record(f, 'update', stock, rooms);
+      // Inactive updates reset supplies even when the player left with torches.
+      record(f, 'update', run.isActive === false ? {} : stock, rooms);
       if (active() && run.isActive === false) stop('Run ended');
     }
     function onUpdate(data) {
@@ -5081,8 +5131,80 @@ tbody tr:hover {
         effectiveMin: r.min,
         tries: native.limit,
         collect: native.collect,
+        knownShrouds: r.shrouds,
+        unknown: r.unknown,
+        remainingTreasure: board.treasure.known ? board.treasure.visible + board.treasure.hidden : undefined,
+        avoided: exhausted.size ? [...exhausted].map(at) : undefined,
+        hold: r.hold || undefined,
       };
+      if (r.scout) {
+        advice.beacon = {
+          tiles: r.scout.covered.map(at),
+          hiddenAfter: r.scout.left,
+          paths: r.scout.paths,
+          length: r.scout.length,
+          fallback: at(r.first),
+        };
+      }
       record(f, 'map', board.stock, rooms, advice);
+    }
+
+    function inferCenter(n, tier, visible, revealed) {
+      if (!tier) return;
+      let match;
+      for (const at of revealed) {
+        const i = (Number(at.slice(1)) - 1) * n + at.charCodeAt(0) - 65;
+        const area = beaconArea(n, i, tier)
+          .map((j) => coord(j, n))
+          .filter((tile) => !visible.has(tile));
+        if (area.length !== revealed.length || !area.every((tile) => revealed.includes(tile))) continue;
+        if (match) return;
+        match = at;
+      }
+      return match;
+    }
+    // Derive use from stock changes, never from the suggested target. A clear
+    // between observations can also reveal neighbors, so skip those matches.
+    function beaconUses(events, tier) {
+      const uses = [];
+      let floor, n, visible, cleared, stock, pendingUse, advice, hasMap;
+      for (const event of events) {
+        if (event.floor !== floor) {
+          floor = event.floor;
+          n = Math.min(floor + 3, 8);
+          visible = new Set(['A1', coord(n * n - 1, n)]);
+          cleared = new Set();
+          stock = pendingUse = advice = undefined;
+          hasMap = false;
+        }
+        const amount = event.stock?.beacon;
+        if (amount != null && stock != null && amount < stock) {
+          const use = { floor, seconds: event.seconds, spent: stock - amount };
+          if (advice?.action === 'beacon') use.suggested = advice.target;
+          uses.push(use);
+          pendingUse = !pendingUse && hasMap && use.spent === 1 ? use : null;
+        }
+        if (amount != null) stock = amount;
+        const newlyVisible = [];
+        for (const room of event.rooms || []) {
+          if (room.cleared && !cleared.has(room.at)) {
+            cleared.add(room.at);
+            pendingUse = null;
+          }
+          if (!visible.has(room.at)) newlyVisible.push(room.at);
+        }
+        if (event.via === 'map') {
+          hasMap = true;
+          if (pendingUse && newlyVisible.length) {
+            pendingUse.newTiles = newlyVisible;
+            pendingUse.inferredCenter = inferCenter(n, tier, visible, newlyVisible);
+            pendingUse = null;
+          }
+        }
+        for (const at of newlyVisible) visible.add(at);
+        if (event.advice) advice = event.advice;
+      }
+      return uses;
     }
     function clear() {
       detach();
@@ -5123,9 +5245,10 @@ tbody tr:hover {
     };
     ui('logExport').onclick = () => {
       if (url) URL.revokeObjectURL(url);
-      const { runStart, ...data } = log;
+      const { runStart, observedLevels, ...data } = log;
       const report = {
         ...data,
+        beaconUses: beaconUses(log.events, log.tiers.beacon),
         durationSeconds: log.durationSeconds ?? elapsed(),
         latestSettings: log.latestSettings ?? settings(),
       };
@@ -5497,7 +5620,7 @@ tbody tr:hover {
     if (sim.error && (native.mode === 'sim' || automation))
       connectionRetry = setTimeout(() => refresh(), 1500);
     if (ui('source').value !== native.mode) ui('source').value = native.mode;
-    const { nodes, board } = (grid && snapshot(grid, sim.lab)) || {};
+    const { nodes, controls, board } = (grid && snapshot(grid, sim.lab)) || {};
     if (analysis && (sim.error || analysisKey(automationInputs(sim)) !== analysis.key))
       clearAnalysis('Inputs changed. Recalculate skips.');
     mount(grid, automation);
@@ -5561,6 +5684,7 @@ tbody tr:hover {
     }
     // The game can replace tiles without changing the board or the recommendation.
     lastView.nodes = nodes;
+    lastView.controls = controls;
     updateRoomOutlines();
   }
   ui('targetOutline').onchange = updateRoomOutlines;
